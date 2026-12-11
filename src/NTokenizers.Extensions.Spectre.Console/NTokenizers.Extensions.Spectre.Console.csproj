@@ -21,7 +21,9 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageProjectUrl>https://crwsolutions.github.io/NTokenizers.Extensions.Spectre.Console</PackageProjectUrl>
 		<Title>NTokenizers.Extensions.Spectre.Console</Title>
-		<PackageReleaseNotes>Updated to NTokenizers v10. Breaking: removed the never-emitted MarkdownStyles members Emphasis, DefinitionTerm, DefinitionDescription and Abbreviation. Adds console rendering for footnote definitions, custom containers, emoji shortcodes and footnote reference markers. Breaking: the Write* stream methods no longer return the parsed source string; the new Write*AndReturnSource(Async) variants return it (NTokenizers v10 capture API split).</PackageReleaseNotes>
+		<PackageReleaseNotes>Breaking changes, migration guide: https://crwsolutions.github.io/NTokenizers.Extensions.Spectre.Console/migrating-v3-v4
+
+Updated to NTokenizers v10. Breaking: removed the never-emitted MarkdownStyles members Emphasis, DefinitionTerm, DefinitionDescription and Abbreviation. Adds console rendering for footnote definitions, custom containers, emoji shortcodes and footnote reference markers. Breaking: the Write* stream methods no longer return the parsed source string; the new Write*AndReturnSource(Async) variants return it (NTokenizers v10 capture API split).</PackageReleaseNotes>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	</PropertyGroup>
 

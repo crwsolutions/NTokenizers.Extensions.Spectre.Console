@@ -7,6 +7,10 @@ This library builds on:
 
 Together, they enable expressive syntax highlighting directly in the console.
 
+> [!WARNING]
+>
+> **Version 4.0 is a breaking release**: it upgrades to NTokenizers v10, whose capture API split makes the `Write*` stream methods return `Task`/`void` instead of the parsed source — the new `Write*AndReturnSource(Async)` variants return it on request. The never-emitted `MarkdownStyles` members `Emphasis`, `DefinitionTerm`, `DefinitionDescription` and `Abbreviation` are gone. Upgrading from 3.x? Read the [v3 → v4 migration guide](https://crwsolutions.github.io/NTokenizers.Extensions.Spectre.Console/migrating-v3-v4).
+
 ```csharp
 await AnsiConsole.Console.WriteMarkdownAsync(stream);
 ```
