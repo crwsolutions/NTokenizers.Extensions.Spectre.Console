@@ -31,6 +31,19 @@ internal static class MarkdownExample
 
         > Blockquotes can also be nested...
 
+        Lists work inside a blockquote:
+
+        > + First quoted item
+        > + Second quoted item
+        >   with a continuation line
+
+        And tables too:
+
+        > | Option | Description |
+        > | ------ | ----------- |
+        > | data   | path to data files to supply the data that will be passed into templates. |
+        > | engine | engine to be used for processing templates. Handlebars is the default. |
+
         ## Lists
 
         Unordered
@@ -401,11 +414,16 @@ internal static class MarkdownExample
 
         Duplicated footnote reference[^second].
 
-        [^first]: Footnote **can have markup**
+        [^first]: Footnote **can have markup** and `code`.
 
-            and multiple paragraphs.
+        [^second]: Footnote text that spans
+            multiple lines with a soft break.
 
-        [^second]: Footnote text.
+        A definition holds full block content, lists included:
+
+        [^list]: A definition with a list:
+            + alpha
+            + beta
 
         [Footnotes](https://github.com/markdown-it/markdown-it-footnote)
 

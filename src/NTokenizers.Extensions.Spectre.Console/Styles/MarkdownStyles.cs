@@ -81,11 +81,6 @@ public class MarkdownStyles
     public Style TableCell { get; set; } = new Style(Color.Lime);
 
     /// <summary>
-    /// Gets or sets the style for emphasized text in markdown content.
-    /// </summary>
-    public Style Emphasis { get; set; } = new Style(Color.Yellow, decoration: Decoration.Italic);
-
-    /// <summary>
     /// Gets or sets the style for typographic replacements in markdown content.
     /// </summary>
     public Style TypographicReplacement { get; set; } = new Style(Color.Grey);
@@ -99,21 +94,6 @@ public class MarkdownStyles
     /// Gets or sets the style for footnote definitions in markdown content.
     /// </summary>
     public Style FootnoteDefinition { get; set; } = new Style(Color.Pink1);
-
-    /// <summary>
-    /// Gets or sets the style for definition terms in markdown content.
-    /// </summary>
-    public Style DefinitionTerm { get; set; } = new Style(decoration: Decoration.Bold);
-
-    /// <summary>
-    /// Gets or sets the style for definition descriptions in markdown content.
-    /// </summary>
-    public Style DefinitionDescription { get; set; } = new Style(decoration: Decoration.Italic);
-
-    /// <summary>
-    /// Gets or sets the style for abbreviations in markdown content.
-    /// </summary>
-    public Style Abbreviation { get; set; } = new Style(decoration: Decoration.Underline);
 
     /// <summary>
     /// Gets or sets the style for custom containers in markdown content.
@@ -176,13 +156,9 @@ public class MarkdownStyles
         MarkdownTokenType.UnorderedListItem => UnorderedListItem,
         MarkdownTokenType.OrderedListItem => OrderedListItem,
         MarkdownTokenType.TableCell => TableCell,
-        MarkdownTokenType.Emphasis => Emphasis,
         MarkdownTokenType.TypographicReplacement => TypographicReplacement,
         MarkdownTokenType.FootnoteReference => FootnoteReference,
         MarkdownTokenType.FootnoteDefinition => FootnoteDefinition,
-        MarkdownTokenType.DefinitionTerm => DefinitionTerm,
-        MarkdownTokenType.DefinitionDescription => DefinitionDescription,
-        MarkdownTokenType.Abbreviation => Abbreviation,
         MarkdownTokenType.CustomContainer => CustomContainer,
         MarkdownTokenType.HtmlTag => HtmlTag,
         MarkdownTokenType.Subscript => Subscript,

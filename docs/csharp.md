@@ -14,50 +14,44 @@ The `AnsiConsoleCSharpExtensions` class provides extension methods for `IAnsiCon
 Writes C# code from a stream to the console with default syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteCSharpAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteCSharpAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing C# code to render.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteCSharpAsync (Stream, custom styles)
 
 Writes C# code from a stream to the console with custom syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteCSharpAsync(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles csharpStyles)
+Task WriteCSharpAsync(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles csharpStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing C# code to render.
 - `csharpStyles`: The styles to use for syntax highlighting.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteCSharp (Stream, default styles)
 
 Writes C# code from a stream to the console with default syntax highlighting synchronously.
 
 ```csharp
-string WriteCSharp(this IAnsiConsole ansiConsole, Stream stream)
+void WriteCSharp(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing C# code to render.
 
-**Returns:** The parsed string.
-
 ### WriteCSharp (Stream, custom styles)
 
 Writes C# code from a stream to the console with custom syntax highlighting synchronously.
 
 ```csharp
-string WriteCSharp(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles csharpStyles)
+void WriteCSharp(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles csharpStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteCSharp(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles cs
 - `stream`: The stream containing C# code to render.
 - `csharpStyles`: The styles to use for syntax highlighting.
 
-**Returns:** The parsed string.
+### WriteCSharpAndReturnSourceAsync (Stream, default styles)
+
+Writes C# code from a stream to the console with default syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteCSharpAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C# code to render.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteCSharpAndReturnSourceAsync (Stream, custom styles)
+
+Writes C# code from a stream to the console with custom syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteCSharpAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles csharpStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C# code to render.
+- `csharpStyles`: The styles to use for syntax highlighting.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteCSharpAndReturnSource (Stream, default styles)
+
+Writes C# code from a stream to the console with default syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteCSharpAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C# code to render.
+
+**Returns:** The parsed source string.
+
+### WriteCSharpAndReturnSource (Stream, custom styles)
+
+Writes C# code from a stream to the console with custom syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteCSharpAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles csharpStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C# code to render.
+- `csharpStyles`: The styles to use for syntax highlighting.
+
+**Returns:** The parsed source string.
 
 ### WriteCSharp (string, default styles)
 
@@ -134,4 +184,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteCSharpAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteCSharpAndReturnSourceAsync(stream);
 ```

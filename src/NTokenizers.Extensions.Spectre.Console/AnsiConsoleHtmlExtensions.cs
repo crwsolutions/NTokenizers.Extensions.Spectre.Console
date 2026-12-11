@@ -19,15 +19,14 @@ public static class AnsiConsoleHtmlExtensions
     /// <param name="htmlStyles">The <see cref="HtmlStyles"/> to use for styling the output.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The result is the input stream as a string.</returns>
-    public static async Task<string> WriteHtmlAsync(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles? htmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static async Task WriteHtmlAsync(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles? htmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
         htmlStyles ??= HtmlStyles.Default;
         var htmlWriter = new HtmlWriter(ansiConsole, htmlStyles);
         if (encoding is null)
         {
             // Call overload without encoding to preserve BOM detection
-            return await HtmlTokenizer.Create().ParseAsync(
+            await HtmlTokenizer.Create().ParseAsync(
                 stream,
                 ct,
                 async token => await htmlWriter.WriteAsync(token)
@@ -36,7 +35,7 @@ public static class AnsiConsoleHtmlExtensions
         else
         {
             // Call overload with encoding and cancellation token
-            return await HtmlTokenizer.Create().ParseAsync(
+            await HtmlTokenizer.Create().ParseAsync(
                 stream,
                 encoding,
                 ct,
@@ -53,10 +52,57 @@ public static class AnsiConsoleHtmlExtensions
     /// <param name="htmlStyles">The <see cref="HtmlStyles"/> to use for styling the output.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The input stream as a string.</returns>
-    public static string WriteHtml(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles? htmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static void WriteHtml(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles? htmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
-        return WriteHtmlAsync(ansiConsole, stream, htmlStyles, encoding, ct).GetAwaiter().GetResult();
+        WriteHtmlAsync(ansiConsole, stream, htmlStyles, encoding, ct).GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// Writes HTML content from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The <see cref="Stream"/> containing the HTML content.</param>
+    /// <param name="htmlStyles">The <see cref="HtmlStyles"/> to use for styling the output.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>A task representing the asynchronous operation with the parsed source string.</returns>
+    public static async Task<string> WriteHtmlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles? htmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        htmlStyles ??= HtmlStyles.Default;
+        var htmlWriter = new HtmlWriter(ansiConsole, htmlStyles);
+        if (encoding is null)
+        {
+            // Call overload without encoding to preserve BOM detection
+            return await HtmlTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                ct,
+                async token => await htmlWriter.WriteAsync(token)
+            );
+        }
+        else
+        {
+            // Call overload with encoding and cancellation token
+            return await HtmlTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                encoding,
+                ct,
+                async token => await htmlWriter.WriteAsync(token)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Writes HTML content from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The <see cref="Stream"/> containing the HTML content.</param>
+    /// <param name="htmlStyles">The <see cref="HtmlStyles"/> to use for styling the output.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>The parsed source string.</returns>
+    public static string WriteHtmlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles? htmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        return WriteHtmlAndReturnSourceAsync(ansiConsole, stream, htmlStyles, encoding, ct).GetAwaiter().GetResult();
     }
 
     /// <summary>

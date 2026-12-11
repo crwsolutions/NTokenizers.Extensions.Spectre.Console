@@ -87,7 +87,7 @@ public partial class ChatService
 
             AnsiConsole.Console.WriteLine();
 
-            var result = await AnsiConsole.Console.WriteMarkdownAsync(stream, encoding: Encoding.UTF8, ct: cts.Token);
+            var result = await AnsiConsole.Console.WriteMarkdownAndReturnSourceAsync(stream, encoding: Encoding.UTF8, ct: cts.Token);
 
             Debug.WriteLine(result);
 

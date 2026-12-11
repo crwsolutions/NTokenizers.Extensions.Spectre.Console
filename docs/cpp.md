@@ -14,50 +14,44 @@ The `AnsiConsoleCppExtensions` class provides extension methods for `IAnsiConsol
 Writes C++ code from a stream to the console with default syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteCppAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteCppAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing C++ code to render.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteCppAsync (Stream, custom styles)
 
 Writes C++ code from a stream to the console with custom syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteCppAsync(this IAnsiConsole ansiConsole, Stream stream, CppStyles cppStyles)
+Task WriteCppAsync(this IAnsiConsole ansiConsole, Stream stream, CppStyles cppStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing C++ code to render.
 - `cppStyles`: The styles to use for syntax highlighting.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteCpp (Stream, default styles)
 
 Writes C++ code from a stream to the console with default syntax highlighting synchronously.
 
 ```csharp
-string WriteCpp(this IAnsiConsole ansiConsole, Stream stream)
+void WriteCpp(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing C++ code to render.
 
-**Returns:** The parsed string.
-
 ### WriteCpp (Stream, custom styles)
 
 Writes C++ code from a stream to the console with custom syntax highlighting synchronously.
 
 ```csharp
-string WriteCpp(this IAnsiConsole ansiConsole, Stream stream, CppStyles cppStyles)
+void WriteCpp(this IAnsiConsole ansiConsole, Stream stream, CppStyles cppStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteCpp(this IAnsiConsole ansiConsole, Stream stream, CppStyles cppStyle
 - `stream`: The stream containing C++ code to render.
 - `cppStyles`: The styles to use for syntax highlighting.
 
-**Returns:** The parsed string.
+### WriteCppAndReturnSourceAsync (Stream, default styles)
+
+Writes C++ code from a stream to the console with default syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteCppAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C++ code to render.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteCppAndReturnSourceAsync (Stream, custom styles)
+
+Writes C++ code from a stream to the console with custom syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteCppAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, CppStyles cppStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C++ code to render.
+- `cppStyles`: The styles to use for syntax highlighting.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteCppAndReturnSource (Stream, default styles)
+
+Writes C++ code from a stream to the console with default syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteCppAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C++ code to render.
+
+**Returns:** The parsed source string.
+
+### WriteCppAndReturnSource (Stream, custom styles)
+
+Writes C++ code from a stream to the console with custom syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteCppAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, CppStyles cppStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C++ code to render.
+- `cppStyles`: The styles to use for syntax highlighting.
+
+**Returns:** The parsed source string.
 
 ### WriteCpp (string, default styles)
 
@@ -132,4 +182,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteCppAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteCppAndReturnSourceAsync(stream);
 ```

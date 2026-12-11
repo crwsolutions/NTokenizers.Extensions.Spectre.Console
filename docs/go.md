@@ -14,50 +14,44 @@ The `AnsiConsoleGoExtensions` class provides extension methods for `IAnsiConsole
 Writes Go code from a stream to the console with default syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteGoAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteGoAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing Go code to render.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteGoAsync (Stream, custom styles)
 
 Writes Go code from a stream to the console with custom syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteGoAsync(this IAnsiConsole ansiConsole, Stream stream, GoStyles goStyles)
+Task WriteGoAsync(this IAnsiConsole ansiConsole, Stream stream, GoStyles goStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing Go code to render.
 - `goStyles`: The styles to use for syntax highlighting.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteGo (Stream, default styles)
 
 Writes Go code from a stream to the console with default syntax highlighting synchronously.
 
 ```csharp
-string WriteGo(this IAnsiConsole ansiConsole, Stream stream)
+void WriteGo(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing Go code to render.
 
-**Returns:** The parsed string.
-
 ### WriteGo (Stream, custom styles)
 
 Writes Go code from a stream to the console with custom syntax highlighting synchronously.
 
 ```csharp
-string WriteGo(this IAnsiConsole ansiConsole, Stream stream, GoStyles goStyles)
+void WriteGo(this IAnsiConsole ansiConsole, Stream stream, GoStyles goStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteGo(this IAnsiConsole ansiConsole, Stream stream, GoStyles goStyles)
 - `stream`: The stream containing Go code to render.
 - `goStyles`: The styles to use for syntax highlighting.
 
-**Returns:** The parsed string.
+### WriteGoAndReturnSourceAsync (Stream, default styles)
+
+Writes Go code from a stream to the console with default syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteGoAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Go code to render.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteGoAndReturnSourceAsync (Stream, custom styles)
+
+Writes Go code from a stream to the console with custom syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteGoAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, GoStyles goStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Go code to render.
+- `goStyles`: The styles to use for syntax highlighting.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteGoAndReturnSource (Stream, default styles)
+
+Writes Go code from a stream to the console with default syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteGoAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Go code to render.
+
+**Returns:** The parsed source string.
+
+### WriteGoAndReturnSource (Stream, custom styles)
+
+Writes Go code from a stream to the console with custom syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteGoAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, GoStyles goStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Go code to render.
+- `goStyles`: The styles to use for syntax highlighting.
+
+**Returns:** The parsed source string.
 
 ### WriteGo (string, default styles)
 
@@ -133,4 +183,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteGoAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteGoAndReturnSourceAsync(stream);
 ```

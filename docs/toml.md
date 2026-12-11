@@ -14,50 +14,44 @@ The `AnsiConsoleTomlExtensions` class provides extension methods for writing TOM
 Writes TOML content from a stream to the console with default styling asynchronously.
 
 ```csharp
-Task<string> WriteTomlAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteTomlAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing TOML content.
-
-**Returns:** The TOML content as a string.
 
 ### WriteTomlAsync (Stream, custom styles)
 
 Writes TOML content from a stream to the console with custom styling asynchronously.
 
 ```csharp
-Task<string> WriteTomlAsync(this IAnsiConsole ansiConsole, Stream stream, TomlStyles tomlStyles)
+Task WriteTomlAsync(this IAnsiConsole ansiConsole, Stream stream, TomlStyles tomlStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing TOML content.
 - `tomlStyles`: The styles to use for TOML token coloring.
-
-**Returns:** The TOML content as a string.
 
 ### WriteToml (Stream, default styles)
 
 Writes TOML content from a stream to the console with default styling synchronously.
 
 ```csharp
-string WriteToml(this IAnsiConsole ansiConsole, Stream stream)
+void WriteToml(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing TOML content.
 
-**Returns:** The TOML content as a string.
-
 ### WriteToml (Stream, custom styles)
 
 Writes TOML content from a stream to the console with custom styling synchronously.
 
 ```csharp
-string WriteToml(this IAnsiConsole ansiConsole, Stream stream, TomlStyles tomlStyles)
+void WriteToml(this IAnsiConsole ansiConsole, Stream stream, TomlStyles tomlStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteToml(this IAnsiConsole ansiConsole, Stream stream, TomlStyles tomlSt
 - `stream`: The stream containing TOML content.
 - `tomlStyles`: The styles to use for TOML token coloring.
 
-**Returns:** The TOML content as a string.
+### WriteTomlAndReturnSourceAsync (Stream, default styles)
+
+Writes TOML content from a stream to the console with default styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteTomlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing TOML content.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteTomlAndReturnSourceAsync (Stream, custom styles)
+
+Writes TOML content from a stream to the console with custom styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteTomlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, TomlStyles tomlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing TOML content.
+- `tomlStyles`: The styles to use for TOML token coloring.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteTomlAndReturnSource (Stream, default styles)
+
+Writes TOML content from a stream to the console with default styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteTomlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing TOML content.
+
+**Returns:** The parsed source string.
+
+### WriteTomlAndReturnSource (Stream, custom styles)
+
+Writes TOML content from a stream to the console with custom styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteTomlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, TomlStyles tomlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing TOML content.
+- `tomlStyles`: The styles to use for TOML token coloring.
+
+**Returns:** The parsed source string.
 
 ### WriteToml (string, default styles)
 
@@ -139,4 +189,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteTomlAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteTomlAndReturnSourceAsync(stream);
 ```

@@ -43,6 +43,12 @@ Console.WriteLine("\n=== WriteSwiftAsync with string and custom styles ===");
 await AnsiConsole.Console.WriteSwiftAsync(stream, customSwiftStyles);
 await writerTask;
 
+// Method 7: WriteSwiftAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteSwiftAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(swiftString);
+var parsedSource = await AnsiConsole.Console.WriteSwiftAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
 Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)

@@ -43,6 +43,12 @@ Console.WriteLine("\n=== WriteKotlinAsync with string and custom styles ===");
 await AnsiConsole.Console.WriteKotlinAsync(stream, customKotlinStyles);
 await writerTask;
 
+// Method 7: WriteKotlinAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteKotlinAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(kotlinString);
+var parsedSource = await AnsiConsole.Console.WriteKotlinAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
 Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)

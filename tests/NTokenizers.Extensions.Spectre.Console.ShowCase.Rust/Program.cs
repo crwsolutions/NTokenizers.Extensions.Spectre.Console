@@ -43,6 +43,12 @@ Console.WriteLine("\n=== WriteRustAsync with string and custom styles ===");
 await AnsiConsole.Console.WriteRustAsync(stream, customRustStyles);
 await writerTask;
 
+// Method 7: WriteRustAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteRustAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(rustString);
+var parsedSource = await AnsiConsole.Console.WriteRustAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
 Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)

@@ -28,8 +28,9 @@ namespace NTokenizers.Extensions.Spectre.Console.Writers;
 /// <summary>
 /// The root markdown renderer. It dispatches root-level tokens: plain paragraphs are written
 /// directly to the console (existing behavior), while any other root block (heading, HR,
-/// blockquote, list, fenced/indented code) streams to a shared <see cref="MarkdownStream"/> as
-/// tokens arrive, so nested blocks render as fast as the tokenizer streams them.
+/// blockquote, list, fenced/indented code, footnote definition, custom container) streams to a
+/// shared <see cref="MarkdownStream"/> as tokens arrive, so nested blocks render as fast as the
+/// tokenizer streams them.
 /// </summary>
 /// <remarks>
 /// Forward-only rendering: the renderer never repositions the cursor and never redraws a line.
@@ -54,12 +55,6 @@ internal class MarkdownWriter(IAnsiConsole ansiConsole)
     // emitted straight to the console. This flag tracks whether that span is open, so the
     // whitespace Text tokens that separate blocks (outside a paragraph) are not emitted as content.
     private bool _inRootParagraph;
-
-    // True when the last character written for the open root paragraph already ends with a line
-    // break. The tokenizer does not emit a block's final newline, so the writer normally adds the
-    // paragraph's closing line break; but if the paragraph content itself ends with a newline
-    // (whitespace preserved verbatim), that line break is already there and is not added again.
-    private bool _rootParagraphEndsNewline;
 
     // True once any root element (paragraph or block) has been written. A uniform one-blank-line
     // separation is kept between consecutive root elements: each element ends the stream with
@@ -106,20 +101,17 @@ internal class MarkdownWriter(IAnsiConsole ansiConsole)
                 }
 
                 _inRootParagraph = true;
-                _rootParagraphEndsNewline = false;
                 break;
 
             case MarkdownTokenType.ParagraphBlockEnd:
                 if (_inRootParagraph)
                 {
-                    // The paragraph ends the stream with exactly one line break. The tokenizer does
-                    // not emit a block's final newline, so add it unless the paragraph content
-                    // itself already ends with a newline (whitespace preserved verbatim).
-                    if (!_rootParagraphEndsNewline)
-                    {
-                        _ansiConsole.WriteLine();
-                    }
-
+                    // The paragraph ends the stream with exactly one line break, added here.
+                    // Under the block-separator whitespace contract the paragraph's closing
+                    // newline arrives after ParagraphBlockEnd as a whitespace-only Text token
+                    // (ignored above as block separation), so the paragraph content itself
+                    // never ends with a line break.
+                    _ansiConsole.WriteLine();
                     _inRootParagraph = false;
                     _lastRootElementWritten = true;
                 }
@@ -140,6 +132,8 @@ internal class MarkdownWriter(IAnsiConsole ansiConsole)
             case MarkdownTokenType.ListStart:
             case MarkdownTokenType.CodeBlock:
             case MarkdownTokenType.IndentedCodeBlock:
+            case MarkdownTokenType.FootnoteDefinition:
+            case MarkdownTokenType.CustomContainer:
                 await OpenBlock(token);
                 break;
 
@@ -224,15 +218,15 @@ internal class MarkdownWriter(IAnsiConsole ansiConsole)
             return;
         }
 
-        // Any other root inline (bold, italic, code, ...) is written directly as styled markup.
-        _ansiConsole.Write(new Markup(Markup.Escape(token.Value), MarkdownStyles.GetStyleForToken(token.TokenType)));
-        _rootParagraphEndsNewline = token.Value[token.Value.Length - 1] is '\n' or '\r';
+        // Any other root inline (bold, italic, code, emoji, footnote reference, ...) is written
+        // directly as styled markup, using the token's resolved display text.
+        _ansiConsole.Write(new Markup(Markup.Escape(MarkdownInlineValue.Resolve(token)), MarkdownStyles.GetStyleForToken(token.TokenType)));
     }
 
     // Plain root-paragraph content is written verbatim: every character that arrives is
     // emitted, including a soft-break '\n' (which renders as a line break). Blocks are a
-    // different story: the tokenizer strips whitespace and does not emit a block's final
-    // newline, so the shared MarkdownStream owns line breaks for block content.
+    // different story: the shared MarkdownStream owns line breaks for block content, and the
+    // block-separator line endings between blocks are ignored at the root.
     private void WriteRootText(MarkdownToken token)
     {
         if (string.IsNullOrEmpty(token.Value))
@@ -241,7 +235,6 @@ internal class MarkdownWriter(IAnsiConsole ansiConsole)
         }
 
         _ansiConsole.Write(new Markup(Markup.Escape(token.Value), MarkdownStyles.DefaultStyle));
-        _rootParagraphEndsNewline = token.Value[token.Value.Length - 1] is '\n' or '\r';
     }
 
     /// <summary>

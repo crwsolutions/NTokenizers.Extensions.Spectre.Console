@@ -43,6 +43,12 @@ Console.WriteLine("\n=== WriteHtmlAsync with string and custom styles ===");
 await AnsiConsole.Console.WriteHtmlAsync(stream, customHtmlStyles);
 await writerTask;
 
+// Method 7: WriteHtmlAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteHtmlAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(htmlString);
+var parsedSource = await AnsiConsole.Console.WriteHtmlAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
 Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)

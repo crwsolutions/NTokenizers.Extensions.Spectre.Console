@@ -16,50 +16,44 @@ The `AnsiConsoleTypescriptExtensions` class provides extension methods for `IAns
 Writes TypeScript code from a stream to the console with default styling asynchronously.
 
 ```csharp
-Task<string> WriteTypescriptAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteTypescriptAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The `Stream` containing TypeScript code.
-
-**Returns:** A task that represents the asynchronous operation. The result is the input stream as a string.
 
 ### WriteTypescriptAsync (Stream, custom styles)
 
 Writes TypeScript code from a stream to the console with custom styling asynchronously.
 
 ```csharp
-Task<string> WriteTypescriptAsync(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles typescriptStyles)
+Task WriteTypescriptAsync(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles typescriptStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The `Stream` containing TypeScript code.
 - `typescriptStyles`: The `TypescriptStyles` to use for styling.
-
-**Returns:** A task that represents the asynchronous operation. The result is the input stream as a string.
 
 ### WriteTypescript (Stream, default styles)
 
 Writes TypeScript code from a stream to the console with default styling synchronously.
 
 ```csharp
-string WriteTypescript(this IAnsiConsole ansiConsole, Stream stream)
+void WriteTypescript(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The `Stream` containing TypeScript code.
 
-**Returns:** The input stream as a string.
-
 ### WriteTypescript (Stream, custom styles)
 
 Writes TypeScript code from a stream to the console with custom styling synchronously.
 
 ```csharp
-string WriteTypescript(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles typescriptStyles)
+void WriteTypescript(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles typescriptStyles)
 ```
 
 **Parameters:**
@@ -67,7 +61,63 @@ string WriteTypescript(this IAnsiConsole ansiConsole, Stream stream, TypescriptS
 - `stream`: The `Stream` containing TypeScript code.
 - `typescriptStyles`: The `TypescriptStyles` to use for styling.
 
-**Returns:** The input stream as a string.
+### WriteTypescriptAndReturnSourceAsync (Stream, default styles)
+
+Writes TypeScript code from a stream to the console with default styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteTypescriptAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing TypeScript code.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteTypescriptAndReturnSourceAsync (Stream, custom styles)
+
+Writes TypeScript code from a stream to the console with custom styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteTypescriptAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles typescriptStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing TypeScript code.
+- `typescriptStyles`: The `TypescriptStyles` to use for styling.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteTypescriptAndReturnSource (Stream, default styles)
+
+Writes TypeScript code from a stream to the console with default styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteTypescriptAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing TypeScript code.
+
+**Returns:** The parsed source string.
+
+### WriteTypescriptAndReturnSource (Stream, custom styles)
+
+Writes TypeScript code from a stream to the console with custom styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteTypescriptAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles typescriptStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing TypeScript code.
+- `typescriptStyles`: The `TypescriptStyles` to use for styling.
+
+**Returns:** The parsed source string.
 
 ### WriteTypescript (string, default styles)
 
@@ -161,4 +211,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteTypescriptAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteTypescriptAndReturnSourceAsync(stream);
 ```

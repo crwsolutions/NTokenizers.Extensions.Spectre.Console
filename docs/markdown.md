@@ -14,50 +14,44 @@ The `AnsiConsoleMarkdownExtensions` class provides extension methods for `IAnsiC
 Writes markdown from a stream to the console with default styling asynchronously.
 
 ```csharp
-Task<string> WriteMarkdownAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteMarkdownAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The ANSI console to write to.
 - `stream`: The stream containing the markdown.
-
-**Returns:** A task that represents the asynchronous write operation and contains the parsed string.
 
 ### WriteMarkdownAsync (Stream, custom styles)
 
 Writes markdown from a stream to the console with specified styling asynchronously.
 
 ```csharp
-Task<string> WriteMarkdownAsync(this IAnsiConsole ansiConsole, Stream stream, MarkdownStyles markdownStyles)
+Task WriteMarkdownAsync(this IAnsiConsole ansiConsole, Stream stream, MarkdownStyles markdownStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The ANSI console to write to.
 - `stream`: The stream containing the markdown.
 - `markdownStyles`: The markdown styles to use for rendering.
-
-**Returns:** A task that represents the asynchronous write operation and contains the parsed string.
 
 ### WriteMarkdown (Stream, default styles)
 
 Writes markdown from a stream to the console with default styling synchronously.
 
 ```csharp
-string WriteMarkdown(this IAnsiConsole ansiConsole, Stream stream)
+void WriteMarkdown(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The ANSI console to write to.
 - `stream`: The stream containing the markdown.
 
-**Returns:** The parsed string from the input stream.
-
 ### WriteMarkdown (Stream, custom styles)
 
 Writes markdown from a stream to the console with specified styling synchronously.
 
 ```csharp
-string WriteMarkdown(this IAnsiConsole ansiConsole, Stream stream, MarkdownStyles markdownStyles)
+void WriteMarkdown(this IAnsiConsole ansiConsole, Stream stream, MarkdownStyles markdownStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteMarkdown(this IAnsiConsole ansiConsole, Stream stream, MarkdownStyle
 - `stream`: The stream containing the markdown.
 - `markdownStyles`: The markdown styles to use for rendering.
 
-**Returns:** The parsed string from the input stream.
+### WriteMarkdownAndReturnSourceAsync (Stream, default styles)
+
+Writes markdown from a stream to the console with default styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteMarkdownAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The ANSI console to write to.
+- `stream`: The stream containing the markdown.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteMarkdownAndReturnSourceAsync (Stream, custom styles)
+
+Writes markdown from a stream to the console with specified styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteMarkdownAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, MarkdownStyles markdownStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The ANSI console to write to.
+- `stream`: The stream containing the markdown.
+- `markdownStyles`: The markdown styles to use for rendering.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteMarkdownAndReturnSource (Stream, default styles)
+
+Writes markdown from a stream to the console with default styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteMarkdownAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The ANSI console to write to.
+- `stream`: The stream containing the markdown.
+
+**Returns:** The parsed source string.
+
+### WriteMarkdownAndReturnSource (Stream, custom styles)
+
+Writes markdown from a stream to the console with specified styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteMarkdownAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, MarkdownStyles markdownStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The ANSI console to write to.
+- `stream`: The stream containing the markdown.
+- `markdownStyles`: The markdown styles to use for rendering.
+
+**Returns:** The parsed source string.
 
 ### WriteMarkdown (string, default styles)
 
@@ -151,4 +201,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteMarkdownAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteMarkdownAndReturnSourceAsync(stream);
 ```

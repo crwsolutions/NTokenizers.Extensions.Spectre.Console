@@ -21,14 +21,13 @@ public static class AnsiConsoleJsonExtensions
     /// <param name="jsonStyles">The styles to use for JSON token coloring.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The JSON content as a string.</returns>
-    public static async Task<string> WriteJsonAsync(this IAnsiConsole ansiConsole, Stream stream, JsonStyles? jsonStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static async Task WriteJsonAsync(this IAnsiConsole ansiConsole, Stream stream, JsonStyles? jsonStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
         var jsonWriter = new JsonWriter(ansiConsole, jsonStyles ?? JsonStyles.Default);
         if (encoding is null)
         {
             // Call overload without encoding to preserve BOM detection
-            return await JsonTokenizer.Create().ParseAsync(
+            await JsonTokenizer.Create().ParseAsync(
                 stream,
                 ct,
                 jsonWriter.WriteToken
@@ -37,7 +36,7 @@ public static class AnsiConsoleJsonExtensions
         else
         {
             // Call overload with encoding and cancellation token
-            return await JsonTokenizer.Create().ParseAsync(
+            await JsonTokenizer.Create().ParseAsync(
                 stream,
                 encoding,
                 ct,
@@ -54,10 +53,56 @@ public static class AnsiConsoleJsonExtensions
     /// <param name="jsonStyles">The styles to use for JSON token coloring.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The JSON content as a string.</returns>
-    public static string WriteJson(this IAnsiConsole ansiConsole, Stream stream, JsonStyles? jsonStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static void WriteJson(this IAnsiConsole ansiConsole, Stream stream, JsonStyles? jsonStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
-        return WriteJsonAsync(ansiConsole, stream, jsonStyles, encoding, ct).GetAwaiter().GetResult();
+        WriteJsonAsync(ansiConsole, stream, jsonStyles, encoding, ct).GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// Writes JSON content from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The console to write to.</param>
+    /// <param name="stream">The stream containing JSON content.</param>
+    /// <param name="jsonStyles">The styles to use for JSON token coloring.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>A task representing the asynchronous operation with the parsed source string.</returns>
+    public static async Task<string> WriteJsonAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, JsonStyles? jsonStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        var jsonWriter = new JsonWriter(ansiConsole, jsonStyles ?? JsonStyles.Default);
+        if (encoding is null)
+        {
+            // Call overload without encoding to preserve BOM detection
+            return await JsonTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                ct,
+                jsonWriter.WriteToken
+            );
+        }
+        else
+        {
+            // Call overload with encoding and cancellation token
+            return await JsonTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                encoding,
+                ct,
+                jsonWriter.WriteToken
+            );
+        }
+    }
+
+    /// <summary>
+    /// Writes JSON content from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The console to write to.</param>
+    /// <param name="stream">The stream containing JSON content.</param>
+    /// <param name="jsonStyles">The styles to use for JSON token coloring.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>The parsed source string.</returns>
+    public static string WriteJsonAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, JsonStyles? jsonStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        return WriteJsonAndReturnSourceAsync(ansiConsole, stream, jsonStyles, encoding, ct).GetAwaiter().GetResult();
     }
 
     /// <summary>

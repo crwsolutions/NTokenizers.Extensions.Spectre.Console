@@ -14,50 +14,44 @@ The `AnsiConsoleCssExtensions` class provides extension methods for writing CSS 
 Writes CSS content from a stream to the console with default styling asynchronously.
 
 ```csharp
-Task<string> WriteCssAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteCssAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing CSS content.
-
-**Returns:** The CSS content as a string.
 
 ### WriteCssAsync (Stream, custom styles)
 
 Writes CSS content from a stream to the console with custom styling asynchronously.
 
 ```csharp
-Task<string> WriteCssAsync(this IAnsiConsole ansiConsole, Stream stream, CssStyles cssStyles)
+Task WriteCssAsync(this IAnsiConsole ansiConsole, Stream stream, CssStyles cssStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing CSS content.
 - `cssStyles`: The styles to use for CSS token coloring.
-
-**Returns:** The CSS content as a string.
 
 ### WriteCss (Stream, default styles)
 
 Writes CSS content from a stream to the console with default styling synchronously.
 
 ```csharp
-string WriteCss(this IAnsiConsole ansiConsole, Stream stream)
+void WriteCss(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing CSS content.
 
-**Returns:** The CSS content as a string.
-
 ### WriteCss (Stream, custom styles)
 
 Writes CSS content from a stream to the console with custom styling synchronously.
 
 ```csharp
-string WriteCss(this IAnsiConsole ansiConsole, Stream stream, CssStyles cssStyles)
+void WriteCss(this IAnsiConsole ansiConsole, Stream stream, CssStyles cssStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteCss(this IAnsiConsole ansiConsole, Stream stream, CssStyles cssStyle
 - `stream`: The stream containing CSS content.
 - `cssStyles`: The styles to use for CSS token coloring.
 
-**Returns:** The CSS content as a string.
+### WriteCssAndReturnSourceAsync (Stream, default styles)
+
+Writes CSS content from a stream to the console with default styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteCssAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing CSS content.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteCssAndReturnSourceAsync (Stream, custom styles)
+
+Writes CSS content from a stream to the console with custom styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteCssAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, CssStyles cssStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing CSS content.
+- `cssStyles`: The styles to use for CSS token coloring.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteCssAndReturnSource (Stream, default styles)
+
+Writes CSS content from a stream to the console with default styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteCssAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing CSS content.
+
+**Returns:** The parsed source string.
+
+### WriteCssAndReturnSource (Stream, custom styles)
+
+Writes CSS content from a stream to the console with custom styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteCssAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, CssStyles cssStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing CSS content.
+- `cssStyles`: The styles to use for CSS token coloring.
+
+**Returns:** The parsed source string.
 
 ### WriteCss (string, default styles)
 
@@ -136,4 +186,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteCssAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteCssAndReturnSourceAsync(stream);
 ```

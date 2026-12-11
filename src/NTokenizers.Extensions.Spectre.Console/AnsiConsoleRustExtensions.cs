@@ -12,15 +12,14 @@ namespace NTokenizers.Extensions.Spectre.Console;
 public static class AnsiConsoleRustExtensions
 {
     /// <summary>
-    /// Writes Rust code to the console with syntax highlighting using the specified styles and returns the parsed string.
+    /// Writes Rust code to the console with syntax highlighting using the specified styles.
     /// </summary>
     /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
     /// <param name="stream">The stream containing Rust code to render.</param>
     /// <param name="rustStyles">The styles to use for syntax highlighting.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task representing the asynchronous operation with the parsed string.</returns>
-    public static async Task<string> WriteRustAsync(
+    public static async Task WriteRustAsync(
         this IAnsiConsole ansiConsole, Stream stream,
         RustStyles? rustStyles = null, Encoding? encoding = null,
         CancellationToken ct = default)
@@ -28,29 +27,69 @@ public static class AnsiConsoleRustExtensions
         var rustWriter = new RustWriter(ansiConsole, rustStyles ?? RustStyles.Default);
         if (encoding is null)
         {
-            return await RustTokenizer.Create().ParseAsync(
+            await RustTokenizer.Create().ParseAsync(
                 stream, ct, rustWriter.WriteToken);
         }
         else
         {
-            return await RustTokenizer.Create().ParseAsync(
+            await RustTokenizer.Create().ParseAsync(
                 stream, encoding, ct, rustWriter.WriteToken);
         }
     }
 
     /// <summary>
-    /// Writes Rust code to the console with syntax highlighting using the specified styles and returns the parsed string.
+    /// Writes Rust code to the console with syntax highlighting using the specified styles.
     /// </summary>
     /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
     /// <param name="stream">The stream containing Rust code to render.</param>
     /// <param name="rustStyles">The styles to use for syntax highlighting.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The parsed string.</returns>
-    public static string WriteRust(this IAnsiConsole ansiConsole, Stream stream,
+    public static void WriteRust(this IAnsiConsole ansiConsole, Stream stream,
         RustStyles? rustStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
-        return WriteRustAsync(ansiConsole, stream, rustStyles, encoding, ct).GetAwaiter().GetResult();
+        WriteRustAsync(ansiConsole, stream, rustStyles, encoding, ct).GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// Writes Rust code to the console with syntax highlighting using the specified styles and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The stream containing Rust code to render.</param>
+    /// <param name="rustStyles">The styles to use for syntax highlighting.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>A task representing the asynchronous operation with the parsed source string.</returns>
+    public static async Task<string> WriteRustAndReturnSourceAsync(
+        this IAnsiConsole ansiConsole, Stream stream,
+        RustStyles? rustStyles = null, Encoding? encoding = null,
+        CancellationToken ct = default)
+    {
+        var rustWriter = new RustWriter(ansiConsole, rustStyles ?? RustStyles.Default);
+        if (encoding is null)
+        {
+            return await RustTokenizer.Create().ParseAndReturnSourceAsync(
+                stream, ct, rustWriter.WriteToken);
+        }
+        else
+        {
+            return await RustTokenizer.Create().ParseAndReturnSourceAsync(
+                stream, encoding, ct, rustWriter.WriteToken);
+        }
+    }
+
+    /// <summary>
+    /// Writes Rust code to the console with syntax highlighting using the specified styles and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The stream containing Rust code to render.</param>
+    /// <param name="rustStyles">The styles to use for syntax highlighting.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>The parsed source string.</returns>
+    public static string WriteRustAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, RustStyles? rustStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        return WriteRustAndReturnSourceAsync(ansiConsole, stream, rustStyles, encoding, ct).GetAwaiter().GetResult();
     }
 
     /// <summary>

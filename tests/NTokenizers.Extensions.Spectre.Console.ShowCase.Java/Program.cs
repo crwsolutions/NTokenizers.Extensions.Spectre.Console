@@ -43,6 +43,12 @@ Console.WriteLine("\n=== WriteJavaAsync with string and custom styles ===");
 await AnsiConsole.Console.WriteJavaAsync(stream, customJavaStyles);
 await writerTask;
 
+// Method 7: WriteJavaAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteJavaAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(javaString);
+var parsedSource = await AnsiConsole.Console.WriteJavaAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
 Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)

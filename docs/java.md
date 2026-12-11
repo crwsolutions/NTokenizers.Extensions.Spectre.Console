@@ -14,50 +14,44 @@ The `AnsiConsoleJavaExtensions` class provides extension methods for `IAnsiConso
 Writes Java code from a stream to the console with default syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteJavaAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteJavaAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing Java code to render.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteJavaAsync (Stream, custom styles)
 
 Writes Java code from a stream to the console with custom syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteJavaAsync(this IAnsiConsole ansiConsole, Stream stream, JavaStyles javaStyles)
+Task WriteJavaAsync(this IAnsiConsole ansiConsole, Stream stream, JavaStyles javaStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing Java code to render.
 - `javaStyles`: The styles to use for syntax highlighting.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteJava (Stream, default styles)
 
 Writes Java code from a stream to the console with default syntax highlighting synchronously.
 
 ```csharp
-string WriteJava(this IAnsiConsole ansiConsole, Stream stream)
+void WriteJava(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing Java code to render.
 
-**Returns:** The parsed string.
-
 ### WriteJava (Stream, custom styles)
 
 Writes Java code from a stream to the console with custom syntax highlighting synchronously.
 
 ```csharp
-string WriteJava(this IAnsiConsole ansiConsole, Stream stream, JavaStyles javaStyles)
+void WriteJava(this IAnsiConsole ansiConsole, Stream stream, JavaStyles javaStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteJava(this IAnsiConsole ansiConsole, Stream stream, JavaStyles javaSt
 - `stream`: The stream containing Java code to render.
 - `javaStyles`: The styles to use for syntax highlighting.
 
-**Returns:** The parsed string.
+### WriteJavaAndReturnSourceAsync (Stream, default styles)
+
+Writes Java code from a stream to the console with default syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteJavaAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Java code to render.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteJavaAndReturnSourceAsync (Stream, custom styles)
+
+Writes Java code from a stream to the console with custom syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteJavaAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, JavaStyles javaStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Java code to render.
+- `javaStyles`: The styles to use for syntax highlighting.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteJavaAndReturnSource (Stream, default styles)
+
+Writes Java code from a stream to the console with default syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteJavaAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Java code to render.
+
+**Returns:** The parsed source string.
+
+### WriteJavaAndReturnSource (Stream, custom styles)
+
+Writes Java code from a stream to the console with custom syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteJavaAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, JavaStyles javaStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Java code to render.
+- `javaStyles`: The styles to use for syntax highlighting.
+
+**Returns:** The parsed source string.
 
 ### WriteJava (string, default styles)
 
@@ -131,4 +181,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteJavaAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteJavaAndReturnSourceAsync(stream);
 ```

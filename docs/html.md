@@ -14,50 +14,44 @@ The `AnsiConsoleHtmlExtensions` class provides extension methods for `IAnsiConso
 Writes HTML content from a stream to the console with default styling asynchronously.
 
 ```csharp
-Task<string> WriteHtmlAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteHtmlAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The `Stream` containing the HTML content.
-
-**Returns:** A task that represents the asynchronous operation. The result is the input stream as a string.
 
 ### WriteHtmlAsync (Stream, custom styles)
 
 Writes HTML content from a stream to the console with custom styling asynchronously.
 
 ```csharp
-Task<string> WriteHtmlAsync(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles htmlStyles)
+Task WriteHtmlAsync(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles htmlStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The `Stream` containing the HTML content.
 - `htmlStyles`: The `HtmlStyles` to use for styling the output.
-
-**Returns:** A task that represents the asynchronous operation. The result is the input stream as a string.
 
 ### WriteHtml (Stream, default styles)
 
 Writes HTML content from a stream to the console with default styling synchronously.
 
 ```csharp
-string WriteHtml(this IAnsiConsole ansiConsole, Stream stream)
+void WriteHtml(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The `Stream` containing the HTML content.
 
-**Returns:** The input stream as a string.
-
 ### WriteHtml (Stream, custom styles)
 
 Writes HTML content from a stream to the console with custom styling synchronously.
 
 ```csharp
-string WriteHtml(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles htmlStyles)
+void WriteHtml(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles htmlStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteHtml(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles htmlSt
 - `stream`: The `Stream` containing the HTML content.
 - `htmlStyles`: The `HtmlStyles` to use for styling the output.
 
-**Returns:** The input stream as a string.
+### WriteHtmlAndReturnSourceAsync (Stream, default styles)
+
+Writes HTML content from a stream to the console with default styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteHtmlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing the HTML content.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteHtmlAndReturnSourceAsync (Stream, custom styles)
+
+Writes HTML content from a stream to the console with custom styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteHtmlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles htmlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing the HTML content.
+- `htmlStyles`: The `HtmlStyles` to use for styling the output.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteHtmlAndReturnSource (Stream, default styles)
+
+Writes HTML content from a stream to the console with default styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteHtmlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing the HTML content.
+
+**Returns:** The parsed source string.
+
+### WriteHtmlAndReturnSource (Stream, custom styles)
+
+Writes HTML content from a stream to the console with custom styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteHtmlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, HtmlStyles htmlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing the HTML content.
+- `htmlStyles`: The `HtmlStyles` to use for styling the output.
+
+**Returns:** The parsed source string.
 
 ### WriteHtml (string, default styles)
 
@@ -139,4 +189,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteHtmlAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteHtmlAndReturnSourceAsync(stream);
 ```

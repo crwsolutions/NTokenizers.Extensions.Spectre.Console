@@ -43,6 +43,12 @@ Console.WriteLine("\n=== WriteYamlAsync with string and custom styles ===");
 await AnsiConsole.Console.WriteYamlAsync(stream, customYamlStyles);
 await writerTask;
 
+// Method 7: WriteYamlAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteYamlAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(yamlString);
+var parsedSource = await AnsiConsole.Console.WriteYamlAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
 Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)

@@ -14,50 +14,44 @@ The `AnsiConsoleXmlExtensions` class provides extension methods for `IAnsiConsol
 Writes XML content from a stream to the console with default styling asynchronously.
 
 ```csharp
-Task<string> WriteXmlAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteXmlAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The `Stream` containing the XML content.
-
-**Returns:** A task that represents the asynchronous operation. The result is the input stream as a string.
 
 ### WriteXmlAsync (Stream, custom styles)
 
 Writes XML content from a stream to the console with custom styling asynchronously.
 
 ```csharp
-Task<string> WriteXmlAsync(this IAnsiConsole ansiConsole, Stream stream, XmlStyles xmlStyles)
+Task WriteXmlAsync(this IAnsiConsole ansiConsole, Stream stream, XmlStyles xmlStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The `Stream` containing the XML content.
 - `xmlStyles`: The `XmlStyles` to use for styling the output.
-
-**Returns:** A task that represents the asynchronous operation. The result is the input stream as a string.
 
 ### WriteXml (Stream, default styles)
 
 Writes XML content from a stream to the console with default styling synchronously.
 
 ```csharp
-string WriteXml(this IAnsiConsole ansiConsole, Stream stream)
+void WriteXml(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The `Stream` containing the XML content.
 
-**Returns:** The input stream as a string.
-
 ### WriteXml (Stream, custom styles)
 
 Writes XML content from a stream to the console with custom styling synchronously.
 
 ```csharp
-string WriteXml(this IAnsiConsole ansiConsole, Stream stream, XmlStyles xmlStyles)
+void WriteXml(this IAnsiConsole ansiConsole, Stream stream, XmlStyles xmlStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteXml(this IAnsiConsole ansiConsole, Stream stream, XmlStyles xmlStyle
 - `stream`: The `Stream` containing the XML content.
 - `xmlStyles`: The `XmlStyles` to use for styling the output.
 
-**Returns:** The input stream as a string.
+### WriteXmlAndReturnSourceAsync (Stream, default styles)
+
+Writes XML content from a stream to the console with default styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteXmlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing the XML content.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteXmlAndReturnSourceAsync (Stream, custom styles)
+
+Writes XML content from a stream to the console with custom styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteXmlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, XmlStyles xmlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing the XML content.
+- `xmlStyles`: The `XmlStyles` to use for styling the output.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteXmlAndReturnSource (Stream, default styles)
+
+Writes XML content from a stream to the console with default styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteXmlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing the XML content.
+
+**Returns:** The parsed source string.
+
+### WriteXmlAndReturnSource (Stream, custom styles)
+
+Writes XML content from a stream to the console with custom styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteXmlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, XmlStyles xmlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The `Stream` containing the XML content.
+- `xmlStyles`: The `XmlStyles` to use for styling the output.
+
+**Returns:** The parsed source string.
 
 ### WriteXml (string, default styles)
 
@@ -147,4 +197,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteXmlAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteXmlAndReturnSourceAsync(stream);
 ```

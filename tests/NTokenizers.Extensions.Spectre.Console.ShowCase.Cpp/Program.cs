@@ -43,6 +43,12 @@ Console.WriteLine("\n=== WriteCppAsync with string and custom styles ===");
 await AnsiConsole.Console.WriteCppAsync(stream, customCppStyles);
 await writerTask;
 
+// Method 7: WriteCppAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteCppAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(cppString);
+var parsedSource = await AnsiConsole.Console.WriteCppAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
 Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)

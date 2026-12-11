@@ -19,14 +19,13 @@ public static class AnsiConsoleXmlExtensions
     /// <param name="xmlStyles">The <see cref="XmlStyles"/> to use for styling the output.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The result is the input stream as a string.</returns>
-    public static async Task<string> WriteXmlAsync(this IAnsiConsole ansiConsole, Stream stream, XmlStyles? xmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static async Task WriteXmlAsync(this IAnsiConsole ansiConsole, Stream stream, XmlStyles? xmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
         var xmlWriter = new XmlWriter(ansiConsole, xmlStyles ?? XmlStyles.Default);
         if (encoding is null)
         {
             // Call overload without encoding to preserve BOM detection
-            return await XmlTokenizer.Create().ParseAsync(
+            await XmlTokenizer.Create().ParseAsync(
                 stream,
                 ct,
                 xmlWriter.WriteToken
@@ -35,7 +34,7 @@ public static class AnsiConsoleXmlExtensions
         else
         {
             // Call overload with encoding and cancellation token
-            return await XmlTokenizer.Create().ParseAsync(
+            await XmlTokenizer.Create().ParseAsync(
                 stream,
                 encoding,
                 ct,
@@ -52,10 +51,56 @@ public static class AnsiConsoleXmlExtensions
     /// <param name="xmlStyles">The <see cref="XmlStyles"/> to use for styling the output.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The input stream as a string.</returns>
-    public static string WriteXml(this IAnsiConsole ansiConsole, Stream stream, XmlStyles? xmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static void WriteXml(this IAnsiConsole ansiConsole, Stream stream, XmlStyles? xmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
-        return WriteXmlAsync(ansiConsole, stream, xmlStyles, encoding, ct).GetAwaiter().GetResult();
+        WriteXmlAsync(ansiConsole, stream, xmlStyles, encoding, ct).GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// Writes XML content from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The <see cref="Stream"/> containing the XML content.</param>
+    /// <param name="xmlStyles">The <see cref="XmlStyles"/> to use for styling the output.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>A task representing the asynchronous operation with the parsed source string.</returns>
+    public static async Task<string> WriteXmlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, XmlStyles? xmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        var xmlWriter = new XmlWriter(ansiConsole, xmlStyles ?? XmlStyles.Default);
+        if (encoding is null)
+        {
+            // Call overload without encoding to preserve BOM detection
+            return await XmlTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                ct,
+                xmlWriter.WriteToken
+            );
+        }
+        else
+        {
+            // Call overload with encoding and cancellation token
+            return await XmlTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                encoding,
+                ct,
+                xmlWriter.WriteToken
+            );
+        }
+    }
+
+    /// <summary>
+    /// Writes XML content from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The <see cref="Stream"/> containing the XML content.</param>
+    /// <param name="xmlStyles">The <see cref="XmlStyles"/> to use for styling the output.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>The parsed source string.</returns>
+    public static string WriteXmlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, XmlStyles? xmlStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        return WriteXmlAndReturnSourceAsync(ansiConsole, stream, xmlStyles, encoding, ct).GetAwaiter().GetResult();
     }
 
     /// <summary>
