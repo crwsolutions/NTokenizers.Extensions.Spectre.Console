@@ -14,50 +14,44 @@ The `AnsiConsoleKotlinExtensions` class provides extension methods for `IAnsiCon
 Writes Kotlin code from a stream to the console with default syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteKotlinAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteKotlinAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing Kotlin code to render.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteKotlinAsync (Stream, custom styles)
 
 Writes Kotlin code from a stream to the console with custom syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteKotlinAsync(this IAnsiConsole ansiConsole, Stream stream, KotlinStyles kotlinStyles)
+Task WriteKotlinAsync(this IAnsiConsole ansiConsole, Stream stream, KotlinStyles kotlinStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing Kotlin code to render.
 - `kotlinStyles`: The styles to use for syntax highlighting.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteKotlin (Stream, default styles)
 
 Writes Kotlin code from a stream to the console with default syntax highlighting synchronously.
 
 ```csharp
-string WriteKotlin(this IAnsiConsole ansiConsole, Stream stream)
+void WriteKotlin(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing Kotlin code to render.
 
-**Returns:** The parsed string.
-
 ### WriteKotlin (Stream, custom styles)
 
 Writes Kotlin code from a stream to the console with custom syntax highlighting synchronously.
 
 ```csharp
-string WriteKotlin(this IAnsiConsole ansiConsole, Stream stream, KotlinStyles kotlinStyles)
+void WriteKotlin(this IAnsiConsole ansiConsole, Stream stream, KotlinStyles kotlinStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteKotlin(this IAnsiConsole ansiConsole, Stream stream, KotlinStyles ko
 - `stream`: The stream containing Kotlin code to render.
 - `kotlinStyles`: The styles to use for syntax highlighting.
 
-**Returns:** The parsed string.
+### WriteKotlinAndReturnSourceAsync (Stream, default styles)
+
+Writes Kotlin code from a stream to the console with default syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteKotlinAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Kotlin code to render.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteKotlinAndReturnSourceAsync (Stream, custom styles)
+
+Writes Kotlin code from a stream to the console with custom syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteKotlinAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, KotlinStyles kotlinStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Kotlin code to render.
+- `kotlinStyles`: The styles to use for syntax highlighting.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteKotlinAndReturnSource (Stream, default styles)
+
+Writes Kotlin code from a stream to the console with default syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteKotlinAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Kotlin code to render.
+
+**Returns:** The parsed source string.
+
+### WriteKotlinAndReturnSource (Stream, custom styles)
+
+Writes Kotlin code from a stream to the console with custom syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteKotlinAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, KotlinStyles kotlinStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing Kotlin code to render.
+- `kotlinStyles`: The styles to use for syntax highlighting.
+
+**Returns:** The parsed source string.
 
 ### WriteKotlin (string, default styles)
 
@@ -129,4 +179,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteKotlinAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteKotlinAndReturnSourceAsync(stream);
 ```

@@ -14,50 +14,44 @@ The `AnsiConsoleJsonExtensions` class provides extension methods for writing JSO
 Writes JSON content from a stream to the console with default styling asynchronously.
 
 ```csharp
-Task<string> WriteJsonAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteJsonAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing JSON content.
-
-**Returns:** The JSON content as a string.
 
 ### WriteJsonAsync (Stream, custom styles)
 
 Writes JSON content from a stream to the console with custom styling asynchronously.
 
 ```csharp
-Task<string> WriteJsonAsync(this IAnsiConsole ansiConsole, Stream stream, JsonStyles jsonStyles)
+Task WriteJsonAsync(this IAnsiConsole ansiConsole, Stream stream, JsonStyles jsonStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing JSON content.
 - `jsonStyles`: The styles to use for JSON token coloring.
-
-**Returns:** The JSON content as a string.
 
 ### WriteJson (Stream, default styles)
 
 Writes JSON content from a stream to the console with default styling synchronously.
 
 ```csharp
-string WriteJson(this IAnsiConsole ansiConsole, Stream stream)
+void WriteJson(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing JSON content.
 
-**Returns:** The JSON content as a string.
-
 ### WriteJson (Stream, custom styles)
 
 Writes JSON content from a stream to the console with custom styling synchronously.
 
 ```csharp
-string WriteJson(this IAnsiConsole ansiConsole, Stream stream, JsonStyles jsonStyles)
+void WriteJson(this IAnsiConsole ansiConsole, Stream stream, JsonStyles jsonStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteJson(this IAnsiConsole ansiConsole, Stream stream, JsonStyles jsonSt
 - `stream`: The stream containing JSON content.
 - `jsonStyles`: The styles to use for JSON token coloring.
 
-**Returns:** The JSON content as a string.
+### WriteJsonAndReturnSourceAsync (Stream, default styles)
+
+Writes JSON content from a stream to the console with default styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteJsonAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing JSON content.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteJsonAndReturnSourceAsync (Stream, custom styles)
+
+Writes JSON content from a stream to the console with custom styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteJsonAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, JsonStyles jsonStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing JSON content.
+- `jsonStyles`: The styles to use for JSON token coloring.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteJsonAndReturnSource (Stream, default styles)
+
+Writes JSON content from a stream to the console with default styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteJsonAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing JSON content.
+
+**Returns:** The parsed source string.
+
+### WriteJsonAndReturnSource (Stream, custom styles)
+
+Writes JSON content from a stream to the console with custom styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteJsonAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, JsonStyles jsonStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing JSON content.
+- `jsonStyles`: The styles to use for JSON token coloring.
+
+**Returns:** The parsed source string.
 
 ### WriteJson (string, default styles)
 
@@ -148,4 +198,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteJsonAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteJsonAndReturnSourceAsync(stream);
 ```

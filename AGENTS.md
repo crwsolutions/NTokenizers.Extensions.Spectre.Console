@@ -154,15 +154,14 @@ namespace NTokenizers.Extensions.Spectre.Console;
 public static class AnsiConsole[Language]Extensions
 {
     /// <summary>
-    /// Writes [Language] code to the console with syntax highlighting using the specified styles and returns the parsed string.
+    /// Writes [Language] code to the console with syntax highlighting using the specified styles.
     /// </summary>
     /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
     /// <param name="stream">The stream containing [Language] code to render.</param>
     /// <param name="[language]Styles">The styles to use for syntax highlighting.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task representing the asynchronous operation with the parsed string.</returns>
-    public static async Task<string> Write[Language]Async(
+    public static async Task Write[Language]Async(
         this IAnsiConsole ansiConsole, Stream stream,
         [Language]Styles? [language]Styles = null, Encoding? encoding = null,
         CancellationToken ct = default)
@@ -170,29 +169,71 @@ public static class AnsiConsole[Language]Extensions
         var [language]Writer = new [Language]Writer(ansiConsole, [language]Styles ?? [Language]Styles.Default);
         if (encoding is null)
         {
-            return await [Language]Tokenizer.Create().ParseAsync(
+            await [Language]Tokenizer.Create().ParseAsync(
                 stream, ct, [language]Writer.WriteToken);
         }
         else
         {
-            return await [Language]Tokenizer.Create().ParseAsync(
+            await [Language]Tokenizer.Create().ParseAsync(
                 stream, encoding, ct, [language]Writer.WriteToken);
         }
     }
 
     /// <summary>
-    /// Writes [Language] code to the console with syntax highlighting using the specified styles and returns the parsed string.
+    /// Writes [Language] code to the console with syntax highlighting using the specified styles.
     /// </summary>
     /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
     /// <param name="stream">The stream containing [Language] code to render.</param>
     /// <param name="[language]Styles">The styles to use for syntax highlighting.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The parsed string.</returns>
-    public static string Write[Language](this IAnsiConsole ansiConsole, Stream stream,
+    public static void Write[Language](this IAnsiConsole ansiConsole, Stream stream,
         [Language]Styles? [language]Styles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
         var t = Task.Run(() => Write[Language]Async(ansiConsole, stream, [language]Styles, encoding, ct), ct);
+        t.GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// Writes [Language] code to the console with syntax highlighting using the specified styles and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The stream containing [Language] code to render.</param>
+    /// <param name="[language]Styles">The styles to use for syntax highlighting.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>A task representing the asynchronous operation with the parsed source string.</returns>
+    public static async Task<string> Write[Language]AndReturnSourceAsync(
+        this IAnsiConsole ansiConsole, Stream stream,
+        [Language]Styles? [language]Styles = null, Encoding? encoding = null,
+        CancellationToken ct = default)
+    {
+        var [language]Writer = new [Language]Writer(ansiConsole, [language]Styles ?? [Language]Styles.Default);
+        if (encoding is null)
+        {
+            return await [Language]Tokenizer.Create().ParseAndReturnSourceAsync(
+                stream, ct, [language]Writer.WriteToken);
+        }
+        else
+        {
+            return await [Language]Tokenizer.Create().ParseAndReturnSourceAsync(
+                stream, encoding, ct, [language]Writer.WriteToken);
+        }
+    }
+
+    /// <summary>
+    /// Writes [Language] code to the console with syntax highlighting using the specified styles and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The stream containing [Language] code to render.</param>
+    /// <param name="[language]Styles">The styles to use for syntax highlighting.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>The parsed source string.</returns>
+    public static string Write[Language]AndReturnSource(this IAnsiConsole ansiConsole, Stream stream,
+        [Language]Styles? [language]Styles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        var t = Task.Run(() => Write[Language]AndReturnSourceAsync(ansiConsole, stream, [language]Styles, encoding, ct), ct);
         return t.GetAwaiter().GetResult();
     }
 
@@ -220,7 +261,8 @@ public static class AnsiConsole[Language]Extensions
 ```
 
 **Rules:**
-- Four public methods per extension class (async stream, sync stream, string default, string custom)
+- Six public methods per extension class (async stream, sync stream, AndReturnSource async stream, AndReturnSource sync stream, string default, string custom)
+- The plain stream methods call `ParseAsync` (NTokenizers v10: no source capture); only the `...AndReturnSource` pair calls `ParseAndReturnSourceAsync` and returns the source string
 - Every public member must have complete XML documentation (`/// <summary>`, `/// <param>`, `/// <returns>`)
 - Use `<see cref="..."/>` for type references in XML docs
 - The local variable for the writer instance uses camelCase: `[language]Writer`

@@ -14,50 +14,44 @@ The `AnsiConsoleYamlExtensions` class provides extension methods for writing Yam
 Writes Yaml content from a stream to the console with default styling asynchronously.
 
 ```csharp
-Task<string> WriteYamlAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteYamlAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing Yaml content.
-
-**Returns:** The Yaml content as a string.
 
 ### WriteYamlAsync (Stream, custom styles)
 
 Writes Yaml content from a stream to the console with custom styling asynchronously.
 
 ```csharp
-Task<string> WriteYamlAsync(this IAnsiConsole ansiConsole, Stream stream, YamlStyles yamlStyles)
+Task WriteYamlAsync(this IAnsiConsole ansiConsole, Stream stream, YamlStyles yamlStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing Yaml content.
 - `yamlStyles`: The styles to use for Yaml token coloring.
-
-**Returns:** The Yaml content as a string.
 
 ### WriteYaml (Stream, default styles)
 
 Writes Yaml content from a stream to the console with default styling synchronously.
 
 ```csharp
-string WriteYaml(this IAnsiConsole ansiConsole, Stream stream)
+void WriteYaml(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The console to write to.
 - `stream`: The stream containing Yaml content.
 
-**Returns:** The Yaml content as a string.
-
 ### WriteYaml (Stream, custom styles)
 
 Writes Yaml content from a stream to the console with custom styling synchronously.
 
 ```csharp
-string WriteYaml(this IAnsiConsole ansiConsole, Stream stream, YamlStyles yamlStyles)
+void WriteYaml(this IAnsiConsole ansiConsole, Stream stream, YamlStyles yamlStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteYaml(this IAnsiConsole ansiConsole, Stream stream, YamlStyles yamlSt
 - `stream`: The stream containing Yaml content.
 - `yamlStyles`: The styles to use for Yaml token coloring.
 
-**Returns:** The Yaml content as a string.
+### WriteYamlAndReturnSourceAsync (Stream, default styles)
+
+Writes Yaml content from a stream to the console with default styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteYamlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing Yaml content.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteYamlAndReturnSourceAsync (Stream, custom styles)
+
+Writes Yaml content from a stream to the console with custom styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteYamlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, YamlStyles yamlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing Yaml content.
+- `yamlStyles`: The styles to use for Yaml token coloring.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteYamlAndReturnSource (Stream, default styles)
+
+Writes Yaml content from a stream to the console with default styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteYamlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing Yaml content.
+
+**Returns:** The parsed source string.
+
+### WriteYamlAndReturnSource (Stream, custom styles)
+
+Writes Yaml content from a stream to the console with custom styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteYamlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, YamlStyles yamlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The console to write to.
+- `stream`: The stream containing Yaml content.
+- `yamlStyles`: The styles to use for Yaml token coloring.
+
+**Returns:** The parsed source string.
 
 ### WriteYaml (string, default styles)
 
@@ -136,4 +186,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteYamlAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteYamlAndReturnSourceAsync(stream);
 ```

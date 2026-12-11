@@ -43,6 +43,12 @@ Console.WriteLine("\n=== WriteJsonAsync with string and custom styles ===");
 await AnsiConsole.Console.WriteJsonAsync(stream, customJsonStyles);
 await writerTask;
 
+// Method 7: WriteJsonAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteJsonAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(jsonString);
+var parsedSource = await AnsiConsole.Console.WriteJsonAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
 Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)

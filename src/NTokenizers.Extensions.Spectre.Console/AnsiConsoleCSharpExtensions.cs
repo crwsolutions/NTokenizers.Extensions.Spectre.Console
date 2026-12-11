@@ -12,21 +12,20 @@ namespace NTokenizers.Extensions.Spectre.Console;
 public static class AnsiConsoleCSharpExtensions
 {
     /// <summary>
-    /// Writes C# code to the console with syntax highlighting using the specified styles and returns the parsed string.
+    /// Writes C# code to the console with syntax highlighting using the specified styles.
     /// </summary>
     /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
     /// <param name="stream">The stream containing C# code to render.</param>
     /// <param name="csharpStyles">The styles to use for syntax highlighting.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task representing the asynchronous operation with the parsed string.</returns>
-    public static async Task<string> WriteCSharpAsync(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles? csharpStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static async Task WriteCSharpAsync(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles? csharpStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
         var csharpWriter = new CSharpWriter(ansiConsole, csharpStyles ?? CSharpStyles.Default);
         if (encoding is null)
         {
             // Call overload without encoding to preserve BOM detection
-            return await CSharpTokenizer.Create().ParseAsync(
+            await CSharpTokenizer.Create().ParseAsync(
                 stream,
                 ct,
                 csharpWriter.WriteToken
@@ -35,7 +34,7 @@ public static class AnsiConsoleCSharpExtensions
         else
         {
             // Call overload with encoding and cancellation token
-            return await CSharpTokenizer.Create().ParseAsync(
+            await CSharpTokenizer.Create().ParseAsync(
                 stream,
                 encoding,
                 ct,
@@ -45,17 +44,63 @@ public static class AnsiConsoleCSharpExtensions
     }
 
     /// <summary>
-    /// Writes C# code to the console with syntax highlighting using the specified styles and returns the parsed string.
+    /// Writes C# code to the console with syntax highlighting using the specified styles.
     /// </summary>
     /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
     /// <param name="stream">The stream containing C# code to render.</param>
     /// <param name="csharpStyles">The styles to use for syntax highlighting.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The parsed string.</returns>
-    public static string WriteCSharp(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles? csharpStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static void WriteCSharp(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles? csharpStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
-        return WriteCSharpAsync(ansiConsole, stream, csharpStyles, encoding, ct).GetAwaiter().GetResult();
+        WriteCSharpAsync(ansiConsole, stream, csharpStyles, encoding, ct).GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// Writes C# code to the console with syntax highlighting using the specified styles and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The stream containing C# code to render.</param>
+    /// <param name="csharpStyles">The styles to use for syntax highlighting.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>A task representing the asynchronous operation with the parsed source string.</returns>
+    public static async Task<string> WriteCSharpAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles? csharpStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        var csharpWriter = new CSharpWriter(ansiConsole, csharpStyles ?? CSharpStyles.Default);
+        if (encoding is null)
+        {
+            // Call overload without encoding to preserve BOM detection
+            return await CSharpTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                ct,
+                csharpWriter.WriteToken
+            );
+        }
+        else
+        {
+            // Call overload with encoding and cancellation token
+            return await CSharpTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                encoding,
+                ct,
+                csharpWriter.WriteToken
+            );
+        }
+    }
+
+    /// <summary>
+    /// Writes C# code to the console with syntax highlighting using the specified styles and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The stream containing C# code to render.</param>
+    /// <param name="csharpStyles">The styles to use for syntax highlighting.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>The parsed source string.</returns>
+    public static string WriteCSharpAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, CSharpStyles? csharpStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        return WriteCSharpAndReturnSourceAsync(ansiConsole, stream, csharpStyles, encoding, ct).GetAwaiter().GetResult();
     }
 
     /// <summary>

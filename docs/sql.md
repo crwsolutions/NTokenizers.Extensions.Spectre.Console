@@ -14,50 +14,44 @@ The `AnsiConsoleSqlExtensions` class provides extension methods for `IAnsiConsol
 Writes SQL content from a stream to the console with default styling asynchronously.
 
 ```csharp
-Task<string> WriteSqlAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteSqlAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The ANSI console to write to.
 - `stream`: The stream containing SQL content.
-
-**Returns:** A task representing the asynchronous operation.
 
 ### WriteSqlAsync (Stream, custom styles)
 
 Writes SQL content from a stream to the console with custom styling asynchronously.
 
 ```csharp
-Task<string> WriteSqlAsync(this IAnsiConsole ansiConsole, Stream stream, SqlStyles sqlStyles)
+Task WriteSqlAsync(this IAnsiConsole ansiConsole, Stream stream, SqlStyles sqlStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The ANSI console to write to.
 - `stream`: The stream containing SQL content.
 - `sqlStyles`: The SQL styles to use for syntax highlighting.
-
-**Returns:** A task representing the asynchronous operation.
 
 ### WriteSql (Stream, default styles)
 
 Writes SQL content from a stream to the console with default styling synchronously.
 
 ```csharp
-string WriteSql(this IAnsiConsole ansiConsole, Stream stream)
+void WriteSql(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The ANSI console to write to.
 - `stream`: The stream containing SQL content.
 
-**Returns:** The processed SQL content as a string.
-
 ### WriteSql (Stream, custom styles)
 
 Writes SQL content from a stream to the console with custom styling synchronously.
 
 ```csharp
-string WriteSql(this IAnsiConsole ansiConsole, Stream stream, SqlStyles sqlStyles)
+void WriteSql(this IAnsiConsole ansiConsole, Stream stream, SqlStyles sqlStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteSql(this IAnsiConsole ansiConsole, Stream stream, SqlStyles sqlStyle
 - `stream`: The stream containing SQL content.
 - `sqlStyles`: The SQL styles to use for syntax highlighting.
 
-**Returns:** The processed SQL content as a string.
+### WriteSqlAndReturnSourceAsync (Stream, default styles)
+
+Writes SQL content from a stream to the console with default styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteSqlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The ANSI console to write to.
+- `stream`: The stream containing SQL content.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteSqlAndReturnSourceAsync (Stream, custom styles)
+
+Writes SQL content from a stream to the console with custom styling asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteSqlAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, SqlStyles sqlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The ANSI console to write to.
+- `stream`: The stream containing SQL content.
+- `sqlStyles`: The SQL styles to use for syntax highlighting.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteSqlAndReturnSource (Stream, default styles)
+
+Writes SQL content from a stream to the console with default styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteSqlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The ANSI console to write to.
+- `stream`: The stream containing SQL content.
+
+**Returns:** The parsed source string.
+
+### WriteSqlAndReturnSource (Stream, custom styles)
+
+Writes SQL content from a stream to the console with custom styling synchronously and returns the parsed source string.
+
+```csharp
+string WriteSqlAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, SqlStyles sqlStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The ANSI console to write to.
+- `stream`: The stream containing SQL content.
+- `sqlStyles`: The SQL styles to use for syntax highlighting.
+
+**Returns:** The parsed source string.
 
 ### WriteSql (string, default styles)
 
@@ -159,4 +209,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteSqlAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteSqlAndReturnSourceAsync(stream);
 ```

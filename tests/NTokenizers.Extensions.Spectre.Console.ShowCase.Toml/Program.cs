@@ -43,6 +43,12 @@ Console.WriteLine("\n=== WriteTomlAsync with string and custom styles ===");
 await AnsiConsole.Console.WriteTomlAsync(stream, customTomlStyles);
 await writerTask;
 
+// Method 7: WriteTomlAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteTomlAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(tomlString);
+var parsedSource = await AnsiConsole.Console.WriteTomlAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
 Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)

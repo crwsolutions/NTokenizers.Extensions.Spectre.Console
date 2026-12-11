@@ -22,7 +22,13 @@ internal enum BlockKind
     Code,
 
     /// <summary>A list item: a marker on the item's first line, gutter spaces thereafter.</summary>
-    Item
+    Item,
+
+    /// <summary>A footnote definition: a border in the footnote style on every line of its content.</summary>
+    Footnote,
+
+    /// <summary>A custom container: a border in the container style on every line of its content.</summary>
+    Container
 }
 
 /// <summary>
@@ -35,9 +41,10 @@ internal enum BlockKind
 /// streams it.
 /// </summary>
 /// <remarks>
-/// Sub-document blocks (blockquote, fenced/indented code, heading, list item) register a child
-/// context as the metadata's inline-token handler. The child context pushes its frame in its
-/// constructor, dispatches the sub-document tokens, and pops the frame on <see cref="Commit"/>.
+/// Sub-document blocks (blockquote, fenced/indented code, heading, list item, footnote
+/// definition, custom container) register a child context as the metadata's inline-token
+/// handler. The child context pushes its frame in its constructor, dispatches the sub-document
+/// tokens, and pops the frame on <see cref="Commit"/>.
 /// The root block's stream is finished exactly once, when the outermost block completes
 /// (a sub-document's commit, a flat list's <c>ListEnd</c>, or a root horizontal rule).
 ///
@@ -104,6 +111,12 @@ internal sealed class MarkdownBlockContext
             case BlockKind.Item when itemMarker is not null:
                 _stream.PushItem(itemMarkerStyle ?? new(), itemMarker);
                 break;
+            case BlockKind.Footnote:
+                _stream.PushBorder(owner.MarkdownStyles.FootnoteDefinition, '│');
+                break;
+            case BlockKind.Container:
+                _stream.PushBorder(owner.MarkdownStyles.CustomContainer, '│');
+                break;
         }
     }
 
@@ -115,32 +128,27 @@ internal sealed class MarkdownBlockContext
     {
         // Write the block separation that follows a closed paragraph, before the next token. It is
         // intentionally omitted when the paragraph is the last token (end of content, the break is
-        // dropped by Commit) and, in a list item, when the closed paragraph is followed by a nested
-        // list: the list's start is a continuation of the item, not a sibling block. The
-        // whitespace Text tokens between the item's text and the nested list's start carry no
-        // content, so the pending break is deferred to the nested list's start, which ends the
-        // item's line without emitting the gutter-only blank line.
-        if (_pendingBlockBreak)
+        // dropped by Commit), and for the whitespace-only Text tokens that carry the block-separator
+        // line endings of the block-separator whitespace contract: a paragraph's closing newline
+        // (and the blank-line endings after it) are line endings, not block separation, so the
+        // pending break is kept for the next real token. In a list item, a nested list's start is a
+        // continuation of the item, not a sibling block: the pending break is deferred to it, which
+        // ends the item's line without emitting the gutter-only blank line.
+        if (_pendingBlockBreak &&
+            !(token.TokenType is MarkdownTokenType.Text && string.IsNullOrWhiteSpace(token.Value)))
         {
-            var type = token.TokenType;
-            var deferToNestedList = _kind is BlockKind.Item &&
-                type is MarkdownTokenType.Text &&
-                string.IsNullOrWhiteSpace(token.Value);
-            if (!deferToNestedList)
+            var nestedListContinuation = _awaitingNestedList && token.TokenType is MarkdownTokenType.ListStart;
+            _pendingBlockBreak = false;
+            _awaitingNestedList = false;
+            if (nestedListContinuation)
             {
-                var nestedListContinuation = _awaitingNestedList && type is MarkdownTokenType.ListStart;
-                _pendingBlockBreak = false;
-                _awaitingNestedList = false;
-                if (nestedListContinuation)
-                {
-                    // End the item's line (its marker frame moves to its gutter form) without
-                    // emitting the gutter-only blank line: the nested list continues the item.
-                    _stream.EnsureNewLine();
-                }
-                else
-                {
-                    _stream.BlankLine();
-                }
+                // End the item's line (its marker frame moves to its gutter form) without
+                // emitting the gutter-only blank line: the nested list continues the item.
+                _stream.EnsureNewLine();
+            }
+            else
+            {
+                _stream.BlankLine();
             }
         }
 
@@ -237,10 +245,19 @@ internal sealed class MarkdownBlockContext
                 WriteTable(token);
                 break;
 
+            case MarkdownTokenType.FootnoteDefinition:
+                await WriteFootnoteDefinition(token);
+                break;
+
+            case MarkdownTokenType.CustomContainer:
+                await WriteCustomContainer(token);
+                break;
+
             default:
-                // Inline tokens (bold, italic, link, ...) inside a paragraph/heading: the value is
-                // written directly to the stream with the token's style.
-                _stream.Write(token.Value, _owner.MarkdownStyles.GetStyleForToken(token.TokenType));
+                // Inline tokens (bold, italic, link, emoji, footnote reference, ...) inside a
+                // paragraph/heading: the resolved display text is written directly to the stream
+                // with the token's style.
+                _stream.Write(MarkdownInlineValue.Resolve(token), _owner.MarkdownStyles.GetStyleForToken(token.TokenType));
                 break;
         }
     }
@@ -258,7 +275,7 @@ internal sealed class MarkdownBlockContext
         }
 
         // End the last line, then pop this context's left-side frame (if any).
-        if (_kind is BlockKind.Quote or BlockKind.Code or BlockKind.Item)
+        if (_kind is not BlockKind.None)
         {
             _stream.Finish();
             _stream.Pop();
@@ -378,6 +395,54 @@ internal sealed class MarkdownBlockContext
         }
 
         var context = new MarkdownBlockContext(_owner, _stream, TakeRegionClose(), kind: BlockKind.Quote);
+        _pendingBlockBreak = true;
+
+        await meta.ParseInlinesAsync(async sub =>
+        {
+            await context.WriteTokenAsync(sub);
+        });
+        context.Commit();
+    }
+
+    // A footnote definition is a labeled sub-document: the label line mirrors the reference
+    // marker ([^id]:), and the definition content (a full markdown sub-document: paragraphs,
+    // lists, and nested constructs) streams inside a border frame in the footnote style. The
+    // content ends at a blank line, the start of the next definition, or end of stream.
+    private async Task WriteFootnoteDefinition(MarkdownToken token)
+    {
+        if (token.Metadata is not FootnoteDefinitionMetadata meta)
+        {
+            return;
+        }
+
+        _stream.Write($"[^{meta.Id}]:", _owner.MarkdownStyles.FootnoteDefinition);
+        _stream.Finish();
+
+        var context = new MarkdownBlockContext(_owner, _stream, TakeRegionClose(), kind: BlockKind.Footnote);
+        _pendingBlockBreak = true;
+
+        await meta.ParseInlinesAsync(async sub =>
+        {
+            await context.WriteTokenAsync(sub);
+        });
+        context.Commit();
+    }
+
+    // A custom container is a labeled sub-document: the label line carries the container name,
+    // and the container content (a full markdown sub-document: paragraphs, block constructs,
+    // and nested containers) streams inside a border frame in the container style. The content
+    // stops at the closing ::: line (an unclosed container runs to end of stream).
+    private async Task WriteCustomContainer(MarkdownToken token)
+    {
+        if (token.Metadata is not CustomContainerMetadata meta)
+        {
+            return;
+        }
+
+        _stream.Write($"{meta.Name}:", _owner.MarkdownStyles.CustomContainer);
+        _stream.Finish();
+
+        var context = new MarkdownBlockContext(_owner, _stream, TakeRegionClose(), kind: BlockKind.Container);
         _pendingBlockBreak = true;
 
         await meta.ParseInlinesAsync(async sub =>

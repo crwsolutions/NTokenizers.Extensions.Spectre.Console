@@ -14,50 +14,44 @@ The `AnsiConsoleCExtensions` class provides extension methods for `IAnsiConsole`
 Writes C code from a stream to the console with default syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteCAsync(this IAnsiConsole ansiConsole, Stream stream)
+Task WriteCAsync(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing C code to render.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteCAsync (Stream, custom styles)
 
 Writes C code from a stream to the console with custom syntax highlighting asynchronously.
 
 ```csharp
-Task<string> WriteCAsync(this IAnsiConsole ansiConsole, Stream stream, CStyles cStyles)
+Task WriteCAsync(this IAnsiConsole ansiConsole, Stream stream, CStyles cStyles)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing C code to render.
 - `cStyles`: The styles to use for syntax highlighting.
-
-**Returns:** A task representing the asynchronous operation with the parsed string.
 
 ### WriteC (Stream, default styles)
 
 Writes C code from a stream to the console with default syntax highlighting synchronously.
 
 ```csharp
-string WriteC(this IAnsiConsole ansiConsole, Stream stream)
+void WriteC(this IAnsiConsole ansiConsole, Stream stream)
 ```
 
 **Parameters:**
 - `ansiConsole`: The `IAnsiConsole` to write to.
 - `stream`: The stream containing C code to render.
 
-**Returns:** The parsed string.
-
 ### WriteC (Stream, custom styles)
 
 Writes C code from a stream to the console with custom syntax highlighting synchronously.
 
 ```csharp
-string WriteC(this IAnsiConsole ansiConsole, Stream stream, CStyles cStyles)
+void WriteC(this IAnsiConsole ansiConsole, Stream stream, CStyles cStyles)
 ```
 
 **Parameters:**
@@ -65,7 +59,63 @@ string WriteC(this IAnsiConsole ansiConsole, Stream stream, CStyles cStyles)
 - `stream`: The stream containing C code to render.
 - `cStyles`: The styles to use for syntax highlighting.
 
-**Returns:** The parsed string.
+### WriteCAndReturnSourceAsync (Stream, default styles)
+
+Writes C code from a stream to the console with default syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteCAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C code to render.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteCAndReturnSourceAsync (Stream, custom styles)
+
+Writes C code from a stream to the console with custom syntax highlighting asynchronously and returns the parsed source string.
+
+```csharp
+Task<string> WriteCAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, CStyles cStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C code to render.
+- `cStyles`: The styles to use for syntax highlighting.
+
+**Returns:** A task representing the asynchronous operation with the parsed source string.
+
+### WriteCAndReturnSource (Stream, default styles)
+
+Writes C code from a stream to the console with default syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteCAndReturnSource(this IAnsiConsole ansiConsole, Stream stream)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C code to render.
+
+**Returns:** The parsed source string.
+
+### WriteCAndReturnSource (Stream, custom styles)
+
+Writes C code from a stream to the console with custom syntax highlighting synchronously and returns the parsed source string.
+
+```csharp
+string WriteCAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, CStyles cStyles)
+```
+
+**Parameters:**
+- `ansiConsole`: The `IAnsiConsole` to write to.
+- `stream`: The stream containing C code to render.
+- `cStyles`: The styles to use for syntax highlighting.
+
+**Returns:** The parsed source string.
 
 ### WriteC (string, default styles)
 
@@ -133,4 +183,13 @@ using Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console;
 
 await AnsiConsole.Console.WriteCAsync(stream);
+```
+
+### AndReturnSource with Stream
+
+```csharp
+using Spectre.Console;
+using NTokenizers.Extensions.Spectre.Console;
+
+string source = await AnsiConsole.Console.WriteCAndReturnSourceAsync(stream);
 ```

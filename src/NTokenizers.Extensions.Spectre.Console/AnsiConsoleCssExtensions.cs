@@ -21,14 +21,13 @@ public static class AnsiConsoleCssExtensions
     /// <param name="cssStyles">The styles to use for CSS token coloring.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The CSS content as a string.</returns>
-    public static async Task<string> WriteCssAsync(this IAnsiConsole ansiConsole, Stream stream, CssStyles? cssStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static async Task WriteCssAsync(this IAnsiConsole ansiConsole, Stream stream, CssStyles? cssStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
         var cssWriter = new CssWriter(ansiConsole, cssStyles ?? CssStyles.Default);
         if (encoding is null)
         {
             // Call overload without encoding to preserve BOM detection
-            return await CssTokenizer.Create().ParseAsync(
+            await CssTokenizer.Create().ParseAsync(
                 stream,
                 ct,
                 cssWriter.WriteToken
@@ -37,7 +36,7 @@ public static class AnsiConsoleCssExtensions
         else
         {
             // Call overload with encoding and cancellation token
-            return await CssTokenizer.Create().ParseAsync(
+            await CssTokenizer.Create().ParseAsync(
                 stream,
                 encoding,
                 ct,
@@ -54,10 +53,56 @@ public static class AnsiConsoleCssExtensions
     /// <param name="cssStyles">The styles to use for CSS token coloring.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The CSS content as a string.</returns>
-    public static string WriteCss(this IAnsiConsole ansiConsole, Stream stream, CssStyles? cssStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static void WriteCss(this IAnsiConsole ansiConsole, Stream stream, CssStyles? cssStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
-        return WriteCssAsync(ansiConsole, stream, cssStyles, encoding, ct).GetAwaiter().GetResult();
+        WriteCssAsync(ansiConsole, stream, cssStyles, encoding, ct).GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// Writes CSS content from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The console to write to.</param>
+    /// <param name="stream">The stream containing CSS content.</param>
+    /// <param name="cssStyles">The styles to use for CSS token coloring.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>A task representing the asynchronous operation with the parsed source string.</returns>
+    public static async Task<string> WriteCssAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, CssStyles? cssStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        var cssWriter = new CssWriter(ansiConsole, cssStyles ?? CssStyles.Default);
+        if (encoding is null)
+        {
+            // Call overload without encoding to preserve BOM detection
+            return await CssTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                ct,
+                cssWriter.WriteToken
+            );
+        }
+        else
+        {
+            // Call overload with encoding and cancellation token
+            return await CssTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                encoding,
+                ct,
+                cssWriter.WriteToken
+            );
+        }
+    }
+
+    /// <summary>
+    /// Writes CSS content from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The console to write to.</param>
+    /// <param name="stream">The stream containing CSS content.</param>
+    /// <param name="cssStyles">The styles to use for CSS token coloring.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>The parsed source string.</returns>
+    public static string WriteCssAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, CssStyles? cssStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        return WriteCssAndReturnSourceAsync(ansiConsole, stream, cssStyles, encoding, ct).GetAwaiter().GetResult();
     }
 
     /// <summary>

@@ -9,7 +9,7 @@
 		<!-- NuGet package metadata -->
 		<PackageId>NTokenizers.Extensions.Spectre.Console</PackageId>
 		<VersionSuffix Condition="'$(VersionSuffix)' == ''">preview</VersionSuffix>
-		<Version>3.2</Version>
+		<Version>4.0</Version>
 		<Authors>crwsolutions</Authors>
 		<Copyright>(c) crwsolutions</Copyright>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -21,12 +21,14 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageProjectUrl>https://crwsolutions.github.io/NTokenizers.Extensions.Spectre.Console</PackageProjectUrl>
 		<Title>NTokenizers.Extensions.Spectre.Console</Title>
-		<PackageReleaseNotes>Updated to NTokenizers v9. No API changes.</PackageReleaseNotes>
+		<PackageReleaseNotes>Breaking changes, migration guide: https://crwsolutions.github.io/NTokenizers.Extensions.Spectre.Console/migrating-v3-v4
+
+Updated to NTokenizers v10. Breaking: removed the never-emitted MarkdownStyles members Emphasis, DefinitionTerm, DefinitionDescription and Abbreviation. Adds console rendering for footnote definitions, custom containers, emoji shortcodes and footnote reference markers. Breaking: the Write* stream methods no longer return the parsed source string; the new Write*AndReturnSource(Async) variants return it (NTokenizers v10 capture API split).</PackageReleaseNotes>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="NTokenizers" Version="9.0.0" />
+		<PackageReference Include="NTokenizers" Version="10.0.0" />
 		<PackageReference Include="Spectre.Console" Version="0.57.2" />
 	</ItemGroup>
 

@@ -19,14 +19,13 @@ public static class AnsiConsoleTypescriptExtensions
     /// <param name="typescriptStyles">The <see cref="TypescriptStyles"/> to use for styling.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>A task that represents the asynchronous operation. The result is the input stream as a string.</returns>
-    public static async Task<string> WriteTypescriptAsync(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles? typescriptStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static async Task WriteTypescriptAsync(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles? typescriptStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
         var typescriptWriter = new TypescriptWriter(ansiConsole, typescriptStyles ?? TypescriptStyles.Default);
         if (encoding is null)
         {
             // Call overload without encoding to preserve BOM detection
-            return await TypescriptTokenizer.Create().ParseAsync(
+            await TypescriptTokenizer.Create().ParseAsync(
                 stream,
                 ct,
                 typescriptWriter.WriteToken
@@ -35,7 +34,7 @@ public static class AnsiConsoleTypescriptExtensions
         else
         {
             // Call overload with encoding and cancellation token
-            return await TypescriptTokenizer.Create().ParseAsync(
+            await TypescriptTokenizer.Create().ParseAsync(
                 stream,
                 encoding,
                 ct,
@@ -52,10 +51,56 @@ public static class AnsiConsoleTypescriptExtensions
     /// <param name="typescriptStyles">The <see cref="TypescriptStyles"/> to use for styling.</param>
     /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
     /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
-    /// <returns>The input stream as a string.</returns>
-    public static string WriteTypescript(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles? typescriptStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    public static void WriteTypescript(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles? typescriptStyles = null, Encoding? encoding = null, CancellationToken ct = default)
     {
-        return WriteTypescriptAsync(ansiConsole, stream, typescriptStyles, encoding, ct).GetAwaiter().GetResult();
+        WriteTypescriptAsync(ansiConsole, stream, typescriptStyles, encoding, ct).GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// Writes TypeScript code from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The <see cref="Stream"/> containing TypeScript code.</param>
+    /// <param name="typescriptStyles">The <see cref="TypescriptStyles"/> to use for styling.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>A task representing the asynchronous operation with the parsed source string.</returns>
+    public static async Task<string> WriteTypescriptAndReturnSourceAsync(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles? typescriptStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        var typescriptWriter = new TypescriptWriter(ansiConsole, typescriptStyles ?? TypescriptStyles.Default);
+        if (encoding is null)
+        {
+            // Call overload without encoding to preserve BOM detection
+            return await TypescriptTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                ct,
+                typescriptWriter.WriteToken
+            );
+        }
+        else
+        {
+            // Call overload with encoding and cancellation token
+            return await TypescriptTokenizer.Create().ParseAndReturnSourceAsync(
+                stream,
+                encoding,
+                ct,
+                typescriptWriter.WriteToken
+            );
+        }
+    }
+
+    /// <summary>
+    /// Writes TypeScript code from a stream to the console with custom styling and returns the parsed source string.
+    /// </summary>
+    /// <param name="ansiConsole">The <see cref="IAnsiConsole"/> to write to.</param>
+    /// <param name="stream">The <see cref="Stream"/> containing TypeScript code.</param>
+    /// <param name="typescriptStyles">The <see cref="TypescriptStyles"/> to use for styling.</param>
+    /// <param name="encoding">The character encoding to use. If null, encoding will be detected from the stream's byte order mark (BOM).</param>
+    /// <param name="ct">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>The parsed source string.</returns>
+    public static string WriteTypescriptAndReturnSource(this IAnsiConsole ansiConsole, Stream stream, TypescriptStyles? typescriptStyles = null, Encoding? encoding = null, CancellationToken ct = default)
+    {
+        return WriteTypescriptAndReturnSourceAsync(ansiConsole, stream, typescriptStyles, encoding, ct).GetAwaiter().GetResult();
     }
 
     /// <summary>

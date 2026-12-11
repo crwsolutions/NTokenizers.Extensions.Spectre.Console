@@ -73,7 +73,10 @@ internal class MarkdownTableWriter(IAnsiConsole ansiConsole, MarkdownStyles mark
 
     private void WriteCell(Paragraph liveParagraph, MarkdownToken token)
     {
-        if (string.IsNullOrEmpty(token.Value))
+        // The cell's display text is the token's resolved value: emoji shortcodes resolve to
+        // the actual emoji character, footnote references render as their [^id] marker.
+        var value = MarkdownInlineValue.Resolve(token);
+        if (string.IsNullOrEmpty(value))
         {
             return;
         }
@@ -86,10 +89,15 @@ internal class MarkdownTableWriter(IAnsiConsole ansiConsole, MarkdownStyles mark
             MarkdownTokenType.Strikethrough => markdownStyles.Strikethrough,
             MarkdownTokenType.CodeInline => markdownStyles.CodeInline,
             MarkdownTokenType.Link => markdownStyles.Link,
+            MarkdownTokenType.Emoji => markdownStyles.Emoji,
+            MarkdownTokenType.FootnoteReference => markdownStyles.FootnoteReference,
             _ => markdownStyles.TableCell
         };
 
-        liveParagraph.Append(Markup.Escape(token.Value), style);
+        // Paragraph.Append renders literal text (it does not parse markup), so the value is
+        // appended as-is: escaping it would double the markup characters (Markup.Escape turns
+        // '[' into '[[' in Spectre.Console 0.57.x, and the literal append would show both).
+        liveParagraph.Append(value, style);
     }
 
     private static void HandleAlignments(Table spectreTable, TableMetadata metadata)

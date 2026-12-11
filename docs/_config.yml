@@ -46,6 +46,8 @@ sidebar:
       url: "swift"
     - title: "AI Example"
       url: "ai"
+    - title: "Migrating v3 to v4"
+      url: "migrating-v3-v4"
 
 # Breadcrumb
 breadcrumb_home_label : "Home"
