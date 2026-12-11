@@ -106,8 +106,9 @@ public class ChatService
             // Convert AI response stream to a Stream for NTokenizers
             var stream = GetChatResponseStream(_chatClient, chatHistory, chatOptions);
             
-            // Render with markup/markdown syntax highlighting
-            var result = await AnsiConsole.Console.WriteMarkdownAsync(stream);
+            // Render with markup/markdown syntax highlighting; the AndReturnSource variant
+            // hands back the consumed source for the chat history
+            var result = await AnsiConsole.Console.WriteMarkdownAndReturnSourceAsync(stream);
 
             // Add assistant response to history for context
             chatHistory.Add(new ChatMessage(ChatRole.Assistant, result));
