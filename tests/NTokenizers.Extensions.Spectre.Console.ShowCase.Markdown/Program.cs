@@ -28,30 +28,30 @@ AnsiConsole.Console.WriteMarkdown(stream);
 await writerTask;
 
 //// Method 4: WriteMarkdown with Stream and custom styles
-//Console.WriteLine("\n=== WriteMarkdown with Stream and custom styles ===");
-//(writerTask, stream) = SetupStream(markdownString);
-//AnsiConsole.Console.WriteMarkdown(stream, customMarkdownStyles);
-//await writerTask;
+Console.WriteLine("\n=== WriteMarkdown with Stream and custom styles ===");
+(writerTask, stream) = SetupStream(markdownString);
+AnsiConsole.Console.WriteMarkdown(stream, customMarkdownStyles);
+await writerTask;
 
-//// Method 5: WriteMarkdownAsync with string (default styles)
-//Console.WriteLine("\n=== WriteMarkdownAsync with string (default styles) ===");
-//(writerTask, stream) = SetupStream(markdownString);
-//await AnsiConsole.Console.WriteMarkdownAsync(stream);
-//await writerTask;
+// Method 5: WriteMarkdownAsync with string (default styles)
+Console.WriteLine("\n=== WriteMarkdownAsync with string (default styles) ===");
+(writerTask, stream) = SetupStream(markdownString);
+await AnsiConsole.Console.WriteMarkdownAsync(stream);
+await writerTask;
 
-//// Method 6: WriteMarkdownAsync with string and custom styles
-//Console.WriteLine("\n=== WriteMarkdownAsync with string and custom styles ===");
-//(writerTask, stream) = SetupStream(markdownString);
-//await AnsiConsole.Console.WriteMarkdownAsync(stream, customMarkdownStyles);
-//await writerTask;
+// Method 6: WriteMarkdownAsync with string and custom styles
+Console.WriteLine("\n=== WriteMarkdownAsync with string and custom styles ===");
+(writerTask, stream) = SetupStream(markdownString);
+await AnsiConsole.Console.WriteMarkdownAsync(stream, customMarkdownStyles);
+await writerTask;
 
-//// Method 7: WriteMarkdownAndReturnSourceAsync with Stream (default styles)
-//Console.WriteLine("\n=== WriteMarkdownAndReturnSourceAsync with Stream (default styles) ===");
-//(writerTask, stream) = SetupStream(markdownString);
-//var parsedSource = await AnsiConsole.Console.WriteMarkdownAndReturnSourceAsync(stream);
-//await writerTask;
-//Console.WriteLine($"Parsed source length: {parsedSource.Length}");
-//Console.WriteLine("\nDone.");
+// Method 7: WriteMarkdownAndReturnSourceAsync with Stream (default styles)
+Console.WriteLine("\n=== WriteMarkdownAndReturnSourceAsync with Stream (default styles) ===");
+(writerTask, stream) = SetupStream(markdownString);
+var parsedSource = await AnsiConsole.Console.WriteMarkdownAndReturnSourceAsync(stream);
+await writerTask;
+Console.WriteLine($"Parsed source length: {parsedSource.Length}");
+Console.WriteLine("\nDone.");
 
 static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sampleString)
 {
