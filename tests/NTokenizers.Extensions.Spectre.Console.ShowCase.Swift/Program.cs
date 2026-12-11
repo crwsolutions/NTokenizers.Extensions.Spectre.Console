@@ -1,9 +1,9 @@
-using Spectre.Console;
+using System.IO.Pipes;
+using System.Text;
 using NTokenizers.Extensions.Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console.ShowCase.Swift;
 using NTokenizers.Extensions.Spectre.Console.Styles;
-using System.IO.Pipes;
-using System.Text;
+using Spectre.Console;
 
 // Showcase all methods of AnsiConsoleSwiftExtensions
 var swiftString = SwiftExample.GetSampleSwift();

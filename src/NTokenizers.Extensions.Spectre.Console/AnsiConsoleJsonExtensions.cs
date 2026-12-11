@@ -1,7 +1,7 @@
-using NTokenizers.Json;
+using System.Text;
 using NTokenizers.Extensions.Spectre.Console.Styles;
 using NTokenizers.Extensions.Spectre.Console.Writers;
-using System.Text;
+using NTokenizers.Json;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console;

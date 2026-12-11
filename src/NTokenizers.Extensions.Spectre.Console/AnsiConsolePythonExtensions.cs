@@ -1,8 +1,8 @@
-using NTokenizers.Python;
+using System.Text;
 using NTokenizers.Extensions.Spectre.Console.Styles;
 using NTokenizers.Extensions.Spectre.Console.Writers;
+using NTokenizers.Python;
 using Spectre.Console;
-using System.Text;
 
 namespace NTokenizers.Extensions.Spectre.Console;
 

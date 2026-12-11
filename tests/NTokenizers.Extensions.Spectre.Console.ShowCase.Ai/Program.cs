@@ -1,14 +1,14 @@
-﻿using Microsoft.Extensions.AI;
+﻿using System.ClientModel;
+using System.Reflection;
+using System.Text;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NTokenizers.Extensions.Spectre.Console.ShowCase.Ai;
 using OllamaSharp;
 using OpenAI;
 using Spectre.Console;
-using System.ClientModel;
-using System.Reflection;
-using System.Text;
-    
+
 Console.WriteLine();
 //Console.ReadLine();
 

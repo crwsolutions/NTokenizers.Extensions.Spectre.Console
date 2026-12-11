@@ -1,5 +1,5 @@
-﻿using NTokenizers.Typescript;
 using NTokenizers.Extensions.Spectre.Console.Styles;
+using NTokenizers.Typescript;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Writers;
@@ -8,7 +8,7 @@ internal sealed class TypescriptWriter : BaseInlineWriter<TypescriptToken, Types
 {
     private readonly TypescriptStyles _styles;
 
-    internal TypescriptWriter(IAnsiConsole ansiConsole, TypescriptStyles styles, Paragraph? liveParagraph, LiveDisplayContext? ctx) 
+    internal TypescriptWriter(IAnsiConsole ansiConsole, TypescriptStyles styles, Paragraph? liveParagraph, LiveDisplayContext? ctx)
         : base(ansiConsole, liveParagraph, ctx)
     {
         _styles = styles;

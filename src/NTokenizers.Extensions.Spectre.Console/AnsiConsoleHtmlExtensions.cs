@@ -1,7 +1,7 @@
-using NTokenizers.Html;
+using System.Text;
 using NTokenizers.Extensions.Spectre.Console.Styles;
 using NTokenizers.Extensions.Spectre.Console.Writers;
-using System.Text;
+using NTokenizers.Html;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console;

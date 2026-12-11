@@ -182,7 +182,7 @@ public class MarkdownStyles
     /// <summary>
     /// Gets the Yaml styles used for rendering Yaml content i markdown content.
     /// </summary>
-    public YamlStyles YamlStyles {  get; } = YamlStyles.Default;
+    public YamlStyles YamlStyles { get; } = YamlStyles.Default;
 
     /// <summary>
     /// Gets the Toml styles used for rendering Toml content i markdown content.

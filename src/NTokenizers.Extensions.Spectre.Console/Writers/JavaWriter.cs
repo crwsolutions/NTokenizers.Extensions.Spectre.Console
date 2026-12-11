@@ -1,5 +1,5 @@
-using NTokenizers.Java;
 using NTokenizers.Extensions.Spectre.Console.Styles;
+using NTokenizers.Java;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Writers;

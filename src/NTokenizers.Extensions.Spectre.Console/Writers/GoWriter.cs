@@ -1,5 +1,5 @@
-using NTokenizers.Go;
 using NTokenizers.Extensions.Spectre.Console.Styles;
+using NTokenizers.Go;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Writers;

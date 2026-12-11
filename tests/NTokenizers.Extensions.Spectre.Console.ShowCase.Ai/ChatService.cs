@@ -1,9 +1,9 @@
-using Microsoft.Extensions.AI;
-using NTokenizers.Extensions.Spectre.Console.ShowCase.Ai.Prompts;
-using Spectre.Console;
 using System.Diagnostics;
 using System.IO.Pipelines;
 using System.Text;
+using Microsoft.Extensions.AI;
+using NTokenizers.Extensions.Spectre.Console.ShowCase.Ai.Prompts;
+using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.ShowCase.Ai;
 

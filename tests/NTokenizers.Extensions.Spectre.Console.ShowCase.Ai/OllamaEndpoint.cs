@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 
 namespace NTokenizers.Extensions.Spectre.Console.ShowCase.Ai;
+
 internal static class OllamaEndpoint
 {
     internal static async Task<OllamaModelStatus> GetStatusAsync(string endpoint, string modelId)

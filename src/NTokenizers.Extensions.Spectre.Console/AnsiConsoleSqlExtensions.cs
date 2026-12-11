@@ -1,7 +1,7 @@
-using NTokenizers.Sql;
+using System.Text;
 using NTokenizers.Extensions.Spectre.Console.Styles;
 using NTokenizers.Extensions.Spectre.Console.Writers;
-using System.Text;
+using NTokenizers.Sql;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console;

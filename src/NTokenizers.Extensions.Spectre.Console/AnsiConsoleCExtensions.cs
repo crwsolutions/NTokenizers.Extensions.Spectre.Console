@@ -1,8 +1,8 @@
+using System.Text;
 using NTokenizers.C;
 using NTokenizers.Extensions.Spectre.Console.Styles;
 using NTokenizers.Extensions.Spectre.Console.Writers;
 using Spectre.Console;
-using System.Text;
 
 namespace NTokenizers.Extensions.Spectre.Console;
 

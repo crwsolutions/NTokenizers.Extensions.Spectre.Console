@@ -57,7 +57,7 @@ internal static class OpenAiEndpoint
                 status.IsRunning = true;
             }
             else
-            { 
+            {
                 // OpenAI models are always "running" if available
                 status.IsRunning = status.IsAvailable;
             }

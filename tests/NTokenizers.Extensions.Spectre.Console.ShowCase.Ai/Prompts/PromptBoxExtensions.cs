@@ -87,7 +87,7 @@ namespace NTokenizers.Extensions.Spectre.Console.ShowCase.Ai.Prompts
             return obj;
         }
 
-                /// <summary>
+        /// <summary>
         /// Sets the placeholder text to display when the input is empty.
         /// </summary>
         /// <param name="obj">The prompt box.</param>

@@ -1,5 +1,5 @@
-﻿using NTokenizers.Sql;
 using NTokenizers.Extensions.Spectre.Console.Styles;
+using NTokenizers.Sql;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Writers;

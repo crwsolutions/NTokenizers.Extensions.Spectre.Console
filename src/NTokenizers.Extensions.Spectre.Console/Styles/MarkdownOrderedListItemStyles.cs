@@ -1,5 +1,5 @@
-﻿using Spectre.Console;
 using System.ComponentModel;
+using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Styles;
 

@@ -1,5 +1,5 @@
-﻿using NTokenizers.Json;
 using NTokenizers.Extensions.Spectre.Console.Styles;
+using NTokenizers.Json;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Writers;

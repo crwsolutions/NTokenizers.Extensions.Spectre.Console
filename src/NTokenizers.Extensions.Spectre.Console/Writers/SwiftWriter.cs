@@ -1,5 +1,5 @@
-using NTokenizers.Swift;
 using NTokenizers.Extensions.Spectre.Console.Styles;
+using NTokenizers.Swift;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Writers;

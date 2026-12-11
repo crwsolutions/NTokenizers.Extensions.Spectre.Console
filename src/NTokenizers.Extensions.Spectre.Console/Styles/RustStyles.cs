@@ -1,4 +1,3 @@
-using NTokenizers.Rust;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Styles;

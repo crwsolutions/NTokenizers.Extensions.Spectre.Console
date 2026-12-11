@@ -1,4 +1,3 @@
-using NTokenizers.Go;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Styles;

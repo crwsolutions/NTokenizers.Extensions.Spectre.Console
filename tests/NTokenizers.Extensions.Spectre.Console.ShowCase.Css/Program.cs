@@ -1,9 +1,9 @@
+using System.IO.Pipes;
+using System.Text;
 using NTokenizers.Extensions.Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console.ShowCase.Css;
 using NTokenizers.Extensions.Spectre.Console.Styles;
 using Spectre.Console;
-using System.IO.Pipes;
-using System.Text;
 
 // Showcase all methods of AnsiConsoleCssExtensions
 var cssString = CssExample.GetSampleCss();

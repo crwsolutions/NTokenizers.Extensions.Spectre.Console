@@ -1,9 +1,9 @@
-using Spectre.Console;
+using System.IO.Pipes;
+using System.Text;
 using NTokenizers.Extensions.Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console.ShowCase.Cpp;
 using NTokenizers.Extensions.Spectre.Console.Styles;
-using System.IO.Pipes;
-using System.Text;
+using Spectre.Console;
 
 // Showcase all methods of AnsiConsoleCppExtensions
 var cppString = CppExample.GetSampleCpp();

@@ -1,7 +1,7 @@
-using NTokenizers.Markdown;
-using NTokenizers.Markdown.Metadata;
 using NTokenizers.Extensions.Spectre.Console.Extensions;
 using NTokenizers.Extensions.Spectre.Console.Styles;
+using NTokenizers.Markdown;
+using NTokenizers.Markdown.Metadata;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Writers;

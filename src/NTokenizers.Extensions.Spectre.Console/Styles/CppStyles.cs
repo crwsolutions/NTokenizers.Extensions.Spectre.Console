@@ -1,4 +1,3 @@
-using NTokenizers.Cpp;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Styles;

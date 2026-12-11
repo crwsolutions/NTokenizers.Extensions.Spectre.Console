@@ -1,7 +1,8 @@
-﻿using Spectre.Console;
+using Spectre.Console;
 using NTokenizersMarkdown = NTokenizers.Markdown.Metadata;
 
 namespace NTokenizers.Extensions.Spectre.Console.Extensions;
+
 internal static class JustifyExtensions
 {
     internal static Justify ToSpectreJustify(this NTokenizersMarkdown.Justify justify) => justify switch

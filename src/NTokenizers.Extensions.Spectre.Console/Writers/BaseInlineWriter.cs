@@ -1,6 +1,6 @@
+using System.Diagnostics;
 using NTokenizers.Core;
 using Spectre.Console;
-using System.Diagnostics;
 
 namespace NTokenizers.Extensions.Spectre.Console.Writers;
 

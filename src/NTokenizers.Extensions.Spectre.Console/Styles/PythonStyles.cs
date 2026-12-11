@@ -1,4 +1,3 @@
-using NTokenizers.Python;
 using Spectre.Console;
 
 namespace NTokenizers.Extensions.Spectre.Console.Styles;

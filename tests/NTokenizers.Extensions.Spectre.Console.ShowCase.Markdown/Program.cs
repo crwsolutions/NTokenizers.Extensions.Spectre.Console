@@ -1,9 +1,9 @@
+using System.IO.Pipes;
+using System.Text;
 using NTokenizers.Extensions.Spectre.Console;
 using NTokenizers.Extensions.Spectre.Console.ShowCase.Markdown;
 using NTokenizers.Extensions.Spectre.Console.Styles;
 using Spectre.Console;
-using System.IO.Pipes;
-using System.Text;
 
 // Showcase all methods of AnsiConsoleMarkupTextExtensions
 var markdownString = MarkdownExample.GetSampleText();
@@ -60,7 +60,7 @@ static (Task writerTask, AnonymousPipeClientStream reader) SetupStream(string sa
     var writerTask = Task.Run(async () =>
     {
         var rng = new Random();
-        byte[] bytes = Encoding.UTF8.GetBytes(sampleString);
+        var bytes = Encoding.UTF8.GetBytes(sampleString);
         foreach (var b in bytes)
         {
             await pipe.WriteAsync(new[] { b }.AsMemory(0, 1));
